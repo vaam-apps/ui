@@ -1,0 +1,133 @@
+import { Meta, Canvas } from "@storybook/addon-docs/blocks";
+import * as InstrumentPanelStories from "../components/data/instrument-panel.stories";
+
+<Meta title="Docs/Surface contrast fixes" />
+
+# Surface contrast fixes
+
+Part of [Surfaces and registers](?path=/docs/docs-surfaces-and-registers--docs).
+
+## `--subtle-foreground` is banned on the panel
+
+A shaped ground breaks the assumption every contrast check in this
+system rests on: that a foreground sits on **one** known surface. The
+panel keeps the damage countable. Its shapes are opaque mixes of
+`primary-container` into the container — `--instrument-shape` for the
+clover, `--instrument-shape-quiet` for the halo — never transparency, so
+there are exactly three grounds, and `contrast.test.ts` resolves the mixes
+and measures every tier on each. The worst of the three is the clover:
+
+<table style={{ borderCollapse: "collapse", width: "100%", margin: "1rem 0" }}>
+  <thead>
+    <tr>
+      <th style={{ textAlign: "left", padding: "0.4rem 0.75rem", borderBottom: "2px solid currentColor", opacity: 0.9 }}>Token</th>
+      <th style={{ textAlign: "left", padding: "0.4rem 0.75rem", borderBottom: "2px solid currentColor", opacity: 0.9 }}>Dark</th>
+      <th style={{ textAlign: "left", padding: "0.4rem 0.75rem", borderBottom: "2px solid currentColor", opacity: 0.9 }}>Light</th>
+      <th style={{ textAlign: "left", padding: "0.4rem 0.75rem", borderBottom: "2px solid currentColor", opacity: 0.9 }}>AA bar</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style={{ padding: "0.4rem 0.75rem", borderBottom: "1px solid currentColor", verticalAlign: "top" }}><code>--subtle-foreground</code></td>
+      <td style={{ padding: "0.4rem 0.75rem", borderBottom: "1px solid currentColor", verticalAlign: "top" }}>4.05:1</td>
+      <td style={{ padding: "0.4rem 0.75rem", borderBottom: "1px solid currentColor", verticalAlign: "top" }}>4.28:1</td>
+      <td style={{ padding: "0.4rem 0.75rem", borderBottom: "1px solid currentColor", verticalAlign: "top" }}>4.5:1</td>
+    </tr>
+    <tr>
+      <td style={{ padding: "0.4rem 0.75rem", borderBottom: "1px solid currentColor", verticalAlign: "top" }}><code>--muted-foreground</code></td>
+      <td style={{ padding: "0.4rem 0.75rem", borderBottom: "1px solid currentColor", verticalAlign: "top" }}>5.95:1</td>
+      <td style={{ padding: "0.4rem 0.75rem", borderBottom: "1px solid currentColor", verticalAlign: "top" }}>4.71:1</td>
+      <td style={{ padding: "0.4rem 0.75rem", borderBottom: "1px solid currentColor", verticalAlign: "top" }}>4.5:1</td>
+    </tr>
+    <tr>
+      <td style={{ padding: "0.4rem 0.75rem", borderBottom: "1px solid currentColor", verticalAlign: "top" }}><code>dimmest status foreground</code></td>
+      <td style={{ padding: "0.4rem 0.75rem", borderBottom: "1px solid currentColor", verticalAlign: "top" }}>5.95:1</td>
+      <td style={{ padding: "0.4rem 0.75rem", borderBottom: "1px solid currentColor", verticalAlign: "top" }}>4.76:1</td>
+      <td style={{ padding: "0.4rem 0.75rem", borderBottom: "1px solid currentColor", verticalAlign: "top" }}>4.5:1</td>
+    </tr>
+  </tbody>
+</table>
+
+So `InstrumentPanel` renders its own caption at `muted` and says so in
+its module doc, rather than documenting a rule and trusting every call
+site to follow it. `StatusPill` makes the identical move for the
+identical reason when a loud tint lands under its label. **Do not put
+`text-subtle-foreground` on this surface** — it is the one tier the
+clover can swallow. The gate asserts it still fails there, so the ban is
+lifted the day it stops being needed rather than outliving its reason.
+
+The shares are measured ceilings, not taste: `--muted-foreground` stays
+above 4.5:1 on the clover up to a 23% share of `primary-container` in
+dark and 46% in light; the panel ships 12% and 36%. The old aurora mesh
+had the same ban for the same reason — subtle at 4.15:1 and 4.25:1 at the
+blobs' peak alpha.
+
+<Canvas of={InstrumentPanelStories.WhySubtleIsBanned} />
+
+Switch the theme in the toolbar while looking at that story. It is
+marginal in both, and on the bare container subtle even passes, which is
+exactly the kind of "looks fine" that ships a failure the moment a caption
+runs into the corner. The capped share and the tier swap are the two
+halves of one decision; neither survives alone.
+
+The panel is also **static**, and not interactive — no state layer,
+nothing for reduced motion to stop. A drifting ground behind a number you are
+trying to read is a different thing from one standing in for a number
+that has not arrived — that is `Skeleton`'s job, and its own drift is
+transform-only on coprime periods for reasons of its own.
+
+## The light-theme glow, and the fix that made it worse
+
+This one is worth a section because the principled-looking move was
+measured and rejected, and the finding is written into `theme.css` so
+nobody re-derives it. It was found on the deprecated aurora glow; it is
+why the light `--instrument-glow` and `--skeleton-instrument-*` lean on
+`primary` rather than on `primary-container`.
+
+The aurora glow painted four offset shadows in four hues. In dark they
+read as four. **In light they collapsed into one grey-lilac smudge.**
+
+The cause is a constraint imported from the wrong place. Light's
+`--state-*-fg` values are dark and desaturated *because they are text
+colours* — chosen to clear 4.5:1 on a near-white page. A glow carries no
+text. The ramp had inherited a type constraint that does not apply to it.
+
+The obvious fix is to mix each stop toward white, freeing it from that
+constraint. Rendered, that is **strictly worse**: a tint mixed toward
+white sits *closer* to a white ground, so every stop lost the contrast
+that made it visible at all, and the aurora went from green-and-lilac to
+flat grey. On a light ground, saturation against the ground is the entire
+budget.
+
+What actually works is alpha. Light keeps the darker, more chromatic
+values and spends its budget on opacity instead: a `[data-theme="light"]`
+override takes the four glow stops to **78/72/66/58%**, against dark's
+60/55/50/40%. The aurora skeleton went the other way — light's stops were
+*lower* than dark's, because the same values do more work on a near-white ground
+and at dark's strengths the light skeleton reads as periwinkle rather
+than as a tint.
+
+The same rule, applied to one hue: light `primary-container` (#bdbaff) on
+a near-white page is a tint, so the light halo is a `primary-container`
+ring for the colour plus two `primary` shadows (30% and 38%) for the
+depth, where dark gets away with `primary-container` at 18% and 40% and
+one `primary` shadow at 36%. The light skeleton spends 72% and 56% of
+`primary-container` on its strong tiers and 22% and 14% of `primary` on
+its faint ones; dark keeps the tonal falloff, 30/26/22/14%.
+
+Text is never placed on the halo inside the library, but a caller's caption
+can sit under a glowing card, so the halo was measured there — the worst
+pixel of a row below the card, in Chromium. `--muted-foreground` clears
+4.5:1 from 4px below in dark (4.78:1) and from 8px in light (4.55:1);
+`--subtle-foreground` only from 16px (4.75:1 and 4.67:1). The aurora glow
+was worse at every distance: subtle at 3.69:1 and 3.30:1 even 16px away.
+Keep such a caption `muted`, and at least a `gap-2` from the card.
+
+One consequence of the old block is worth knowing. Its light override was
+`[data-theme="light"] .aurora-glow`, specificity (0,2,0), so the
+reduced-motion softening had to be spelled out for **both** selectors:
+a bare `.aurora-glow` inside the media query is (0,1,0), and specificity
+beats source order. `.instrument-glow` avoids the trap by construction:
+the whole shadow list is a per-theme token, `--instrument-glow` (and
+`--instrument-glow-reduced`), so the rule and its reduced-motion form are
+one selector each and there is no theme selector to lose to.
