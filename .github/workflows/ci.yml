@@ -33,6 +33,11 @@ jobs:
       - name: Lint and format
         run: pnpm run lint
 
+      - name: Page length and agent guide budget
+        run: |
+          node scripts/check-page-length.mjs
+          node scripts/context-budget.mjs --strict
+
       - name: Typecheck
         run: pnpm run typecheck
 
