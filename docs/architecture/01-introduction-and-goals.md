@@ -1,9 +1,9 @@
 # 1. Introduction and goals
 
 `@vaam-apps/ui` is a dark-first React component library for **operator
-consoles**: the screens a person uses to find out why one record out of a
-hundred thousand did not do what it was supposed to. It is built on Material 3
-Expressive, daisyUI and Headless UI, and published to npm.
+consoles**. An operator console is where a person finds out why one record out
+of a hundred thousand went wrong. It is built on
+Material 3 Expressive, daisyUI and Headless UI, and published to npm.
 
 ## Quality goals
 
