@@ -13,6 +13,8 @@ and every colour token is measured against every surface it can land on
 in both themes.** Neither of those checks can see layout, so anything
 that depends on layout is unverified here and is being closed elsewhere.
 
+This page continues on [Accessibility known gaps](?path=/docs/docs-accessibility-known-gaps--docs).
+
 ## What is guaranteed
 
 - Every exported component clears axe's structural rules when mounted for
@@ -203,103 +205,3 @@ exactly the kind of "looks fine" that ships a failure. A dark-only review
 would also have missed the loud-pill composited failures entirely, since
 in dark the tint lightens the ground under an already-light foreground
 and the ratios stay comfortable.
-
-## Known gaps
-
-These are stated rather than fixed, and each one has a reason.
-
-### `StatusPill`'s `meta.tooltip` is hover-only
-
-The sentence explaining what a state means is carried only by a native
-`title`, which reaches neither keyboard nor touch users. It is not routed
-through `aria-describedby`, deliberately: that content is announced
-automatically alongside the name rather than on request, and this is the
-most-rendered component in a console — every screen-reader pass over a
-table would read a paragraph per row.
-
-What makes it acceptable is that **the state is never solely carried by
-the tooltip**: glyph, hue, label and `detail` already say what happened
-through independent channels, so nothing load-bearing depends on hover.
-The tooltip adds an explanation, not a fact. A real fix is an on-demand
-disclosure a keyboard or touch user can reach, and it is follow-up work.
-
-### `Tooltip`'s bubble is still clipped by a scrolling ancestor
-
-`Tooltip` is daisyUI's CSS `.tooltip` — no JS, no portal. Its bubble is
-an absolutely positioned pseudo-element, so any scrolling ancestor clips
-it away on every hover while it still grows that ancestor's scrollable
-area. `Table`'s wrapper is exactly such an ancestor.
-
-The mitigation is a native `title` on the same element, as a fallback:
-wherever the bubble is clipped, the label still arrives, with the
-browser's own delay and styling. Where nothing clips it, both fire, which
-reads as mildly redundant but never as broken.
-
-<Canvas of={TooltipStories.ClippedByAScrollingAncestor} />
-
-That is a real degradation, not a fix to reach for on purpose. When a
-scroller is unavoidable, prefer a plain `title` attribute directly on the
-trigger, so the fallback is the *only* thing that renders rather than a
-bubble nobody sees plus a late plain one. The proper fix is to place the
-bubble the way `Select`'s dropdown now is: `position: fixed`, positioned
-by Floating UI, still rendered inline. That dependency is in the package
-since #32 (it was the maintainer's call, for the dropdown a
-`Dialog` clipped); the tooltip has not been moved onto it yet.
-
-### A `FormField` hint cannot reach a `Select`
-
-Headless UI's `ListboxButton` builds `aria-describedby` into its own
-props from an internal description context and lets those win over the
-caller's, so a hint cannot be threaded to it from outside.
-`aria-invalid` does get through. A searchable `Select` is no different:
-its trigger is `ComboboxButton`, which does the same — rendered inside a
-`FormField` with a hint and an error, it carries `aria-invalid="true"`
-and no `aria-describedby` at all.
-
-This is pinned as a **limitation** in `form-field.render.test.tsx` rather
-than quietly accepted: if a Headless UI upgrade ever changes it, that
-test fails and says the limitation is gone.
-
-### Rich tooltip content is not available anywhere
-
-`data-tip` is a plain HTML attribute rendered via `content: attr(...)`,
-so a tooltip label must be a string. That is an accepted constraint of
-not taking a second behaviour library, and nothing in the library
-currently needs otherwise.
-
-### Compact tap targets are under SC 2.5.8, and comfortable is the fix
-
-Nine icon-only affordances — `Checkbox`, `Switch`, `CopyButton`,
-`MaskedValue`'s reveal toggle, the `Dialog`/`Drawer`/`Toast` close buttons,
-`DatePicker`'s Clear button and `Calendar`'s prev/next nav — keep a small
-glyph in both density registers. At `comfortable` each one reserves a real
-48 × 48 target, the way M3's own `minimumInteractiveComponentSize()` reserves
-it; `Docs/Theming and tokens` has the mechanism and the citations.
-
-At `compact` they do not, and that is a ruling rather than an oversight:
-compact is byte-for-byte what `vsms` and `vpay` render today, and changing it
-changes rendered widths in two shipped applications. So a compact
-`CopyButton` is a 20 × 20 target and `DatePicker`'s Clear button is 14 × 14,
-both under WCAG 2.2 SC 2.5.8's 24 × 24 CSS pixel floor, and `MaskedValue`'s
-reveal toggle sits 18px from its `CopyButton` sibling — two sub-24px targets
-whose 24px circles intersect, so that criterion's Spacing exception does not
-rescue them either.
-
-Named here rather than left implicit, and **gated** rather than merely named:
-`e2e/tap-targets.spec.ts` asserts that the set of colliding tap regions at
-compact is *exactly* that one known pair, so a tenth control arriving with the
-same problem fails the build instead of joining a list nobody is counting. A
-consumer who needs the criterion met today can set `--density: 1` on any
-subtree; `DetailDrawerContent` already does it for a phone-width sheet.
-
-This is also the one gap on this page that a browser found and jsdom could
-not, which is why it belongs beside "What these gates cannot see" above:
-**hit-target size** was already on that list, and hit-target *ownership* was
-the half nobody had written down. An earlier revision of the comfortable
-register gave every one of those nine controls a correct 48px target and left
-`MaskedValue`'s reveal toggle unreachable by pointer, because `CopyButton`'s
-equally correct 48px covered 16 of its 20 visible pixels and won hit-testing
-by DOM order — a click on the eye glyph put the secret on the clipboard. No
-unit test in this library could see it and no size assertion would have
-either; `document.elementFromPoint` in a real browser is the only thing that
-can.

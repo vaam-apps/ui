@@ -1,0 +1,251 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ThemeSwitcher } from "../components/primitives/theme-switcher";
+import { HUE_CLASSES, isQuietHue } from "../components/status/status-tokens";
+
+<Meta title="Docs/Themes and contrast" />
+
+export const HUES = [
+  "neutral",
+  "progress",
+  "success",
+  "warning",
+  "danger",
+  "uncertain",
+  "expired",
+  "parked",
+];
+
+export const Swatch = ({ token, className, note }) => (
+  <div className="flex min-w-0 flex-col gap-1">
+    <div className={`h-12 rounded-sm border border-edge ${className}`} />
+    <code className="truncate font-mono text-micro text-muted-foreground">{token}</code>
+    {note ? <span className="text-micro text-subtle-foreground">{note}</span> : null}
+  </div>
+);
+
+export const Both = ({ children }) => (
+  <div className="grid gap-3 lg:grid-cols-2">
+    <div data-theme="dark" className="rounded-box bg-background p-4">
+      <p className="mb-3 font-mono text-micro text-muted-foreground">dark</p>
+      {children}
+    </div>
+    <div data-theme="light" className="rounded-box bg-background p-4">
+      <p className="mb-3 font-mono text-micro text-muted-foreground">light</p>
+      {children}
+    </div>
+  </div>
+);
+
+export const Themed = ({ children }) => (
+  <div data-theme="dark" className="rounded-box bg-background p-4">{children}</div>
+);
+
+# Themes and contrast
+
+Part of [Theming and tokens](?path=/docs/docs-theming-and-tokens--docs).
+
+## Scrim and shape
+
+`--scrim` is the overlay wash behind a dialog or drawer: M3's `scrim` role
+(black) at 32%, in both themes.
+
+Shape is M3 Expressive's full corner scale, theme-invariant, as
+`--md-sys-shape-corner-*`: none 0, extra-small 4, small 8, medium 12, large
+16, large-increased 20, extra-large 28, extra-large-increased 32,
+extra-extra-large 48, full. Tailwind's `rounded-xs` … `rounded-4xl` are that
+scale in order, and daisyUI's three tiers map onto it: `rounded-selector` is
+`small` (M3's chip corner), `rounded-field` is `extra-small` (the text-field
+corner) and `rounded-box` is `medium` (the card corner). Buttons and
+navigation indicators are `full`; dialogs and sheets `extra-large`
+(`rounded-sheet`); menus `large`; tables keep square cells.
+
+<Themed>
+  <div className="flex flex-wrap items-end gap-4">
+  <div className="flex flex-col items-center gap-1">
+    <div className="size-12 rounded-xs border border-edge-strong bg-surface-2" />
+    <code className="font-mono text-micro text-muted-foreground">rounded-xs · extra-small 4px</code>
+  </div>
+  <div className="flex flex-col items-center gap-1">
+    <div className="size-12 rounded-sm border border-edge-strong bg-surface-2" />
+    <code className="font-mono text-micro text-muted-foreground">rounded-sm · small 8px</code>
+  </div>
+  <div className="flex flex-col items-center gap-1">
+    <div className="size-12 rounded-md border border-edge-strong bg-surface-2" />
+    <code className="font-mono text-micro text-muted-foreground">rounded-md · medium 12px</code>
+  </div>
+  <div className="flex flex-col items-center gap-1">
+    <div className="size-12 rounded-lg border border-edge-strong bg-surface-2" />
+      <code className="font-mono text-micro text-muted-foreground">rounded-lg · large 16px</code>
+    </div>
+  <div className="flex flex-col items-center gap-1">
+    <div className="size-12 rounded-2xl border border-edge-strong bg-surface-2" />
+    <code className="font-mono text-micro text-muted-foreground">rounded-2xl · extra-large 28px</code>
+  </div>
+  <div className="flex flex-col items-center gap-1">
+    <div className="size-12 rounded-full border border-edge-strong bg-surface-2" />
+    <code className="font-mono text-micro text-muted-foreground">rounded-full · full</code>
+  </div>
+  </div>
+</Themed>
+
+The checkbox takes `rounded-xs`, and the reason is a fact about how
+`border-radius` resolves: **a radius larger than half the box is clamped to
+half, and the result is a circle.** 8px is exactly half of the 16px checkbox,
+so `small` on a `size-4` box once produced a perfectly round checkbox —
+visually identical to a radio button, in a library that ships both.
+
+**The press morph.** Every M3 Expressive button is round at rest and squares
+off while held: `--btn-press-radius` is M3's `PressedContainerShape` for the
+button's size and density (`small` on `sm`; `small` → `medium` on `md` as the
+density goes compact → comfortable). The circular icon button keeps a gentler
+tenth of its box, deliberately off-spec: M3's 8px is a quarter of a 32px icon
+button, which read as "becoming a square".
+
+**Tables are not pills.** The objection that held the old register to three
+steps — "a data table's row and cell chrome would look novelty-bubbly at pill
+radius" — still holds, and M3 agrees: tables keep square rows and cells, and
+only the containers around them take the scale.
+
+## The aurora ramp (deprecated)
+
+Nothing in the package reads it any more. `--aurora-1` through `--aurora-4`
+fed `Skeleton`'s `instrument` drift (through `--skeleton-aurora-*`), `Card glow`
+(through `.aurora-glow`) and `InstrumentPanel`'s old mesh (`.aurora-mesh`);
+all three now paint in the primary family above. The tokens and both classes
+are kept, unchanged, for a consumer who applied them by hand, and go in the
+next major. The rest of this section is what they were, and why.
+
+They were the one place in the system where chrome carried hue. They are drawn from the system's own hues — `progress`, `parked`, a mix of
+`parked` and `danger`, and `success` — and bound to them by `color-mix` so they
+cannot drift. An earlier version claimed the same thing in a comment while
+actually copy-pasting four literals, which is the failure class this changelog
+records repeatedly.
+
+What makes them chrome is not a separate hue but the **absence of meaning**: no
+status surface reads this ramp, nothing infers state from it, and no caller can
+express a state through it. That is the entire safety argument for a coloured
+surface in a system whose premise is that colour means something.
+
+Light does not lighten them, and the reason is measured rather than argued.
+The obvious move — mix each stop toward white "to free it from a type
+constraint", since a glow carries no text — makes it strictly worse: a tint
+mixed toward white sits *closer* to a white ground, so every stop loses the
+contrast that made it visible and the mesh goes from green-and-lilac to flat
+grey. On a light ground, saturation against the ground is the whole budget. So
+light keeps the darker, more chromatic values and spends its budget on alpha
+instead.
+
+## Switching themes
+
+```tsx
+import { ThemeSwitcher, useTheme, THEME_STORAGE_KEY } from "@vaam-apps/ui";
+```
+
+<Themed>
+  <div className="rounded-box border border-edge bg-surface-1 p-4">
+    <ThemeSwitcher persist={false} />
+  </div>
+</Themed>
+
+That control is live. It writes `data-theme` to this iframe's own `<html>`, so
+clicking it re-themes the surrounding documentation chrome rather than the
+wrapper it sits in — the wrapper carries its own attribute, which wins for its
+subtree. `persist={false}` means nothing is written to storage.
+
+**Three states, not two.** `dark` carries `prefersdark: true`, so this package
+already has an opinion about following the operator's OS setting. A plain
+light/dark toggle can only represent an *explicit* choice, so the moment one is
+wired up, "follow my OS" stops being expressible at all — the toggle has to
+start somewhere, and wherever it starts is a decision the operator never made.
+A three-state control costs one more option and keeps `prefersdark` meaningful.
+
+`useTheme()` is the headless half, for a settings row, a command-menu action or
+a keyboard shortcut:
+
+```tsx
+const { preference, resolvedTheme, setPreference } = useTheme();
+```
+
+`preference` is what the operator asked for (`"system" | "light" | "dark"`);
+`resolvedTheme` is what is actually painted, with `"system"` resolved against
+the OS media query. Render the first to decide which control is checked, the
+second to write "currently dark" copy. `setThemePreference` is the same path
+outside React.
+
+The preference persists to `localStorage` under `THEME_STORAGE_KEY`
+(`"vaam-ui:theme"`), namespaced so it cannot collide with a consuming app's
+other keys. Every read and write is wrapped in `try`/`catch` — Safari's private
+windows throw on `setItem`, and some webviews and org policies block storage
+entirely. Losing persistence for a session is an acceptable degradation;
+throwing out of a click handler is not.
+
+`persist={false}` — used by the switcher above, and by this package's own
+stories — re-themes the document without writing anything. A switcher mounted
+in a story without it writes into Storybook's own `localStorage`, where the
+value outlives the story and silently overrides the theme toolbar on a later
+load.
+
+For the first-paint flash and the inline script that prevents it, see
+[Installation](?path=/docs/docs-installation--docs).
+
+## The contrast gate
+
+`src/lib/contrast.test.ts` is the reason the generated palette is
+trustworthy, and it is worth reading before changing any colour here.
+
+**What it checks.** It parses `theme.css` itself — not a duplicated table of
+values, and not the generator's output — resolving every `var()` chain the way
+the cascade does for `<html data-theme="…">`, and asserts:
+
+- The theme **roster**, by name: exactly `dark` and `light`.
+- That each theme declares all five surfaces, all eight status foregrounds, and
+  all three text tiers **by name**.
+- Every foreground against every surface, in every theme, at the 4.5:1 AA bar
+  for normal text.
+- Every **loud** status foreground against its own `--state-*-bg` tint
+  composited onto each surface.
+
+The roster and by-name assertions are not belt-and-braces. An earlier version
+asserted a floor on the number of generated cases instead, and stayed green
+with the entire light theme deleted — one theme still produced 44 cases,
+comfortably over the old floor. A floor on cases cannot catch a missing theme,
+because the remaining theme already clears it. Separately, the parser only
+keeps a token that resolves to `#rrggbb`: rewrite a tier as `rgb(91 99 113)`
+— a form this very stylesheet uses elsewhere — or point its `var()` at a role
+that does not exist, and it drops silently out of the case list with every
+guard still green. The one token whose historical failure gave the file its
+reason to exist is the one that could have vanished unnoticed.
+
+**Why it came first.** `theme-tokens.test.ts` asserts a token is *declared*. It
+cannot assert the value is *legible*, and that gap had already cost a real
+accessibility failure. Adding a light theme multiplied the risk by eight: every
+status foreground is a 300-level tint chosen for roughly 11:1 against
+near-black, and measured against white all eight landed between **1.4:1 and
+2.6:1** — every one below AA. A light palette picked by eye would have shipped
+a status vocabulary nobody could read, and nothing in the build would have said
+a word.
+
+So the gate was written **before** the colours, and it still outranks them.
+The palette is generated now, and where Material's recipe would fail the gate
+the generator departs from the recipe: M3's custom-colour base tone in light
+is 40, and a loud `progress` label at 40 measured 4.46:1 on the top container
+step, so the light status foregrounds sit at 38 (worst case 4.80:1).
+
+**The composited case it caught.** The file originally measured bare surfaces
+only, and said so in its own header: extending it to composited grounds "is
+worth doing and is not done here". It was worth doing, and the block that does
+it found two loud pills below AA on `--surface-3`, the row-hover fill —
+`expired` at **4.27:1** and `danger` at **4.36:1**. Both cleared the bar on a
+bare surface, both were invisible to the flat check, and both were invisible to
+axe as well, because no story renders a loud pill on a hovered row. The
+original limitation note is kept in the file as history rather than deleted,
+because the gap it describes is the reason the block exists.
+
+The hand-picked palette of the time was fixed by darkening those two; the
+generated palette is held to the same composited check from the start.
+
+The asymmetry is worth internalising if you touch either palette: in dark, a
+translucent tint *lightens* the ground under an already-light foreground and
+the ratios stay comfortable. In light it *darkens* the ground under an
+already-dark foreground. The same palette logic does not transfer between the
+two.
