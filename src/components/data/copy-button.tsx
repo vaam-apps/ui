@@ -1,10 +1,10 @@
 "use client";
 
-import { Check, Copy } from "lucide-react";
 import type { CSSProperties } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { cn } from "../../lib/cn";
 import { PRESS_SHAPE_MORPH } from "../../lib/press-shape";
+import { CheckIcon, CopyIcon } from "../icons/icons";
 
 export interface CopyButtonProps {
   /** The exact text put on the clipboard. Always the full, unformatted,
@@ -162,9 +162,9 @@ export function CopyButton({
       )}
     >
       {copied ? (
-        <Check size={size} strokeWidth={1.5} className="text-state-success-fg" />
+        <CheckIcon size={size} className="text-state-success-fg" />
       ) : (
-        <Copy size={size} strokeWidth={1.5} />
+        <CopyIcon size={size} />
       )}
     </button>
   );

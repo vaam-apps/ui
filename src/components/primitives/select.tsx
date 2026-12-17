@@ -11,7 +11,6 @@ import {
   ListboxOption,
   ListboxOptions,
 } from "@headlessui/react";
-import { ArrowLeft, Check, ChevronDown, Search, X } from "lucide-react";
 import {
   Children,
   createContext,
@@ -35,6 +34,7 @@ import { omitUndefined } from "../../lib/omit-undefined";
 import { flattenParts } from "../../lib/parts";
 import { usePopupModality } from "../../lib/popup-modality";
 import { notePointerDownUnderOpenSelect } from "../../lib/select-dismissal";
+import { ArrowLeftIcon, CheckIcon, ChevronDownIcon, SearchIcon, XIcon } from "../icons/icons";
 
 /**
  * D17: Radix `Select` → Headless UI `Listbox`. Flagged in the design doc as
@@ -446,11 +446,11 @@ export function SelectGroup({ children }: { children: ReactNode }) {
  * a native `<select>`, which has no room for a child element.
  *
  * This trigger is a `<button>` rendering a real `ChevronDown`, so both
- * were painted: a lucide chevron and, 6px to its right, daisyUI's little
+ * were painted: a Feather chevron and, 6px to its right, daisyUI's little
  * solid triangle. Two disclosure indicators on one control, which reads
  * as a rendering bug because it is one.
  *
- * `bg-none` removes daisyUI's. The lucide glyph is the one that stays,
+ * `bg-none` removes daisyUI's. The Feather glyph is the one that stays,
  * because it is the same icon at the same weight as every other chevron
  * in the library (`DatePicker`, the nav disclosure, `Pagination`) — the
  * CSS triangle matches nothing else.
@@ -534,12 +534,7 @@ export function SelectTrigger({
           icon out of the box entirely. Now it ends in an ellipsis and the
           chevron stays put. */}
       <span className="min-w-0 flex-1 truncate text-left">{children}</span>
-      <ChevronDown
-        size={14}
-        strokeWidth={1.5}
-        className="shrink-0 text-muted-foreground"
-        aria-hidden="true"
-      />
+      <ChevronDownIcon size={14} className="shrink-0 text-muted-foreground" aria-hidden="true" />
     </Button>
   );
 }
@@ -1455,12 +1450,7 @@ export function SelectItem({ value, className, children, textValue }: SelectItem
         <>
           <span className={CHECK_SLOT[presentation]}>
             {selected && (
-              <Check
-                size={14}
-                strokeWidth={1.5}
-                aria-hidden="true"
-                className={CHECK_ICON[presentation]}
-              />
+              <CheckIcon size={14} aria-hidden="true" className={CHECK_ICON[presentation]} />
             )}
           </span>
           {/* Two lines, then an ellipsis. An option whose label is a
@@ -1542,7 +1532,7 @@ export function SelectSearch({
   };
   return (
     <div className={cn("flex min-w-0 flex-1 items-center gap-2 ps-2", className)}>
-      <Search
+      <SearchIcon
         size={20}
         aria-hidden="true"
         className={cn(
@@ -1574,7 +1564,7 @@ export function SelectSearch({
           }}
           className="flex size-12 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/8 hover:text-foreground"
         >
-          <X size={20} aria-hidden="true" />
+          <XIcon size={20} aria-hidden="true" />
         </button>
       )}
     </div>
@@ -1641,7 +1631,7 @@ export function SelectClose({
         className,
       )}
     >
-      {children ?? <ArrowLeft size={24} aria-hidden="true" />}
+      {children ?? <ArrowLeftIcon size={24} aria-hidden="true" />}
     </button>
   );
 }

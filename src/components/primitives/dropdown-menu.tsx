@@ -8,10 +8,10 @@ import {
   MenuSection,
   MenuSeparator,
 } from "@headlessui/react";
-import { Check } from "lucide-react";
 import type { ComponentPropsWithoutRef } from "react";
 import { cn } from "../../lib/cn";
 import { omitUndefined } from "../../lib/omit-undefined";
+import { CheckIcon } from "../icons/icons";
 
 // D3: Radix `DropdownMenu` → Headless UI `Menu`/`MenuButton`/`MenuItems`/`MenuItem`.
 export const DropdownMenu = Menu;
@@ -204,7 +204,7 @@ export function DropdownMenuCheckboxItem({
        * overflow box. Same `truncate`-on-a-flex-row bug and fix as
        * `DropdownMenuItem` above — see its comment for the full account. */}
       <span className="flex h-3.5 w-3.5 shrink-0 items-center justify-center">
-        {checked && <Check size={14} strokeWidth={1.5} aria-hidden="true" />}
+        {checked && <CheckIcon size={14} aria-hidden="true" />}
       </span>
       <span className="min-w-0 flex-1 truncate text-left">{children}</span>
       {/* The checkmark is decorative; this is what actually carries the

@@ -12,9 +12,9 @@
 // `<div>` does not, which would otherwise stop the chips wrapping inside a
 // narrow drawer.
 import { Checkbox, Field, Label } from "@headlessui/react";
-import { Check } from "lucide-react";
 import type { ReactNode } from "react";
 import { cn } from "../../lib/cn";
+import { CheckIcon } from "../icons/icons";
 
 /**
  * Multi-select over a small, fixed vocabulary, rendered as toggleable
@@ -132,7 +132,7 @@ export function ChipSelect<T extends string>({
               >
                 {/* Always mounted, faded: a mark that mounts on check can
                     only appear, never transition in. */}
-                <Check
+                <CheckIcon
                   className={cn(
                     "size-3 text-primary-content transition-opacity duration-[var(--dur-effects-fast)] ease-[var(--ease-effects)]",
                     checked ? "opacity-100" : "opacity-0",

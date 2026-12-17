@@ -80,7 +80,7 @@ not restyle the rails with a status colour to make them "pop"; use
 `toolbarVariant="vibrant"`.
 
 Icons are rendered at `size={24}` in the rails (16 in the sidebar), so a
-`NavItem.icon` must honour its `size` prop — every lucide icon does.
+`NavItem.icon` must honour its `size` prop — every Feather icon does.
 Footer items are no longer dimmed in the rails; the divider above them is
 what separates them now.
 

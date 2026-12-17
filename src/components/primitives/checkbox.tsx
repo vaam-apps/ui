@@ -1,9 +1,9 @@
 "use client";
 
 import { Field, Checkbox as HeadlessCheckbox, Label as HeadlessLabel } from "@headlessui/react";
-import { Check, Minus } from "lucide-react";
 import type { ReactNode } from "react";
 import { cn } from "../../lib/cn";
+import { CheckIcon, MinusIcon } from "../icons/icons";
 
 export interface CheckboxProps {
   checked: boolean;
@@ -94,9 +94,9 @@ export function Checkbox({
       {...aria}
     >
       {indeterminate ? (
-        <Minus size={12} strokeWidth={2.5} className="text-primary-content" />
+        <MinusIcon size={12} strokeWidth={2.5} className="text-primary-content" />
       ) : (
-        <Check
+        <CheckIcon
           size={12}
           strokeWidth={2.5}
           className="text-primary-content opacity-0 transition-opacity duration-[var(--dur-effects-fast)] ease-[var(--ease-effects)] group-data-checked:opacity-100"

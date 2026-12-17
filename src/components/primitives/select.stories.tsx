@@ -188,7 +188,7 @@ export const Default: Story = {
  *
  * daisyUI's `.select` draws its own disclosure arrow as a pair of
  * `linear-gradient` background images, meant for a native `<select>` with
- * no room for a child element. This trigger renders a real lucide
+ * no room for a child element. This trigger renders a real Feather
  * `ChevronDown`, so both used to paint: two indicators, 6px apart, on one
  * control. `bg-none` removes daisyUI's and `pe-3` reclaims the 1.75rem it
  * had reserved for it, so the chevron sits the same 12px off the edge as

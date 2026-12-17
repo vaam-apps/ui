@@ -7,7 +7,6 @@ import {
   DialogDescription as HeadlessDialogDescription,
   DialogTitle as HeadlessDialogTitle,
 } from "@headlessui/react";
-import { X } from "lucide-react";
 import {
   type ComponentPropsWithoutRef,
   createContext,
@@ -21,6 +20,7 @@ import {
 import { cn } from "../../lib/cn";
 import { flattenParts } from "../../lib/parts";
 import { PRESS_SHAPE_MORPH } from "../../lib/press-shape";
+import { XIcon } from "../icons/icons";
 
 interface DialogContextValue {
   open: boolean;
@@ -212,9 +212,8 @@ export function DialogClose<T extends ElementType = "button">({
         )}
         {...rest}
       >
-        <X
+        <XIcon
           aria-hidden="true"
-          strokeWidth={1.5}
           className={cn("size-4", inChromeSlot && presentation === "fullscreen" && "max-sm:size-6")}
         />
       </button>

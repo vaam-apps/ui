@@ -1,10 +1,10 @@
 "use client";
 
 import { cva } from "class-variance-authority";
-import { X } from "lucide-react";
 import { useSyncExternalStore } from "react";
 import { cn } from "../../lib/cn";
 import { PRESS_SHAPE_MORPH } from "../../lib/press-shape";
+import { XIcon } from "../icons/icons";
 
 /**
  * Toasts, no Radix — `dialog`/`dropdown-menu`/`select`/`tooltip`/`popover`
@@ -212,7 +212,7 @@ export function Toaster() {
                 PRESS_SHAPE_MORPH,
               )}
             >
-              <X size={16} strokeWidth={1.5} />
+              <XIcon size={16} />
             </button>
           </div>
           {item.description != null && (

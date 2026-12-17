@@ -1,6 +1,5 @@
 "use client";
 
-import { CalendarDays, X } from "lucide-react";
 import {
   createContext,
   isValidElement,
@@ -22,6 +21,7 @@ import { omitUndefined } from "../../lib/omit-undefined";
 import { flattenParts } from "../../lib/parts";
 import { usePopupModality } from "../../lib/popup-modality";
 import { notePointerDownUnderOpenSelect } from "../../lib/select-dismissal";
+import { CalendarIcon, XIcon } from "../icons/icons";
 import { Button } from "./button";
 import { Calendar } from "./calendar";
 
@@ -390,7 +390,7 @@ export function DatePickerTrigger({
           showClear && "pr-[calc(2.25rem+var(--density,0)*0.75rem)]",
         )}
       >
-        <CalendarDays size={14} strokeWidth={1.5} className="shrink-0 text-subtle-foreground" />
+        <CalendarIcon size={14} className="shrink-0 text-subtle-foreground" />
         {content}
       </button>
       {showClear && clear}
@@ -461,7 +461,7 @@ export function DatePickerClear({
       aria-label={ariaLabel ?? (picker.mode === "single" ? "Clear the date" : "Clear the dates")}
       className="-translate-y-1/2 absolute top-1/2 right-2 text-subtle-foreground hover:text-foreground [--tap-room-right:8px] [--tap-size:14px] tap-target-anchored"
     >
-      <X size={14} strokeWidth={1.5} />
+      <XIcon size={14} />
     </button>
   );
 }
@@ -525,7 +525,7 @@ export function DatePickerClose({
         icon ? "size-12" : labelled ? "h-12 min-w-12" : "h-10 px-3 font-medium text-prose",
       )}
     >
-      {children ?? <X aria-hidden="true" className="size-6" strokeWidth={1.5} />}
+      {children ?? <XIcon aria-hidden="true" className="size-6" />}
     </button>
   );
 }

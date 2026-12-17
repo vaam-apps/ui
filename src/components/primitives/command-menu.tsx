@@ -1,9 +1,9 @@
 "use client";
 
 import { Command as CommandPrimitive } from "cmdk";
-import { Search } from "lucide-react";
 import { forwardRef } from "react";
 import { cn } from "../../lib/cn";
+import { SearchIcon } from "../icons/icons";
 
 // cmdk is standalone (no Radix wrapper needed — it already owns its own
 // keyboard nav/ARIA). Styled with the same surface-2/border-edge/radius-md
@@ -29,7 +29,7 @@ export function CommandMenuInput(
 ) {
   return (
     <div className="flex items-center gap-2 border-edge border-b px-3">
-      <Search size={14} strokeWidth={1.5} className="shrink-0 text-subtle-foreground" />
+      <SearchIcon size={14} className="shrink-0 text-subtle-foreground" />
       <CommandPrimitive.Input
         className="h-10 w-full bg-transparent text-prose outline-none placeholder:text-subtle-foreground"
         {...props}
