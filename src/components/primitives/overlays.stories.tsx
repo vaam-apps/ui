@@ -490,7 +490,7 @@ export const Drawers: Story = {
  * replace this one.
  *
  * `DrawerTitle` and `DrawerDescription` are not optional decoration.
- * `vaul` renders Radix `Dialog`'s `Content` underneath, so Radix's own
+ * The drawer renders Radix `Dialog`'s `Content` underneath, so Radix's own
  * "DialogContent requires a DialogTitle" warning applies here exactly as
  * it does to `Dialog` — and without a description there is nothing for
  * `aria-describedby` to point at.

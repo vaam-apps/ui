@@ -9,7 +9,7 @@ import { STORY } from "./story-ids";
  * every assertion message says what went wrong, prefixed "failed:".
  *
  * The first block is the failure this rework exists for: the previous
- * picker portalled its calendar out of a drawer, where vaul left it
+ * picker portalled its calendar out of a drawer, where the drawer left it
  * `pointer-events: none`, and a day could not be clicked at any width.
  */
 

@@ -166,7 +166,7 @@ Both rails are `position: fixed` and portalled to `document.body`. That is
 deliberate — a `fixed` element's containing block is any ancestor with a
 `transform`, `filter`, `backdrop-filter`, `contain` or
 `will-change: transform`, and this package's own `Drawer` is exactly that
-(vaul stamps `will-change: transform` on every drawer unconditionally), so
+(it sets `will-change: transform` on every drawer unconditionally), so
 a rail mounted inside one used to re-anchor to the drawer instead of the
 viewport. Portalling makes that impossible.
 

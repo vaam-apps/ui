@@ -284,10 +284,10 @@ export const Relabelled: Story = {
 /**
  * **Inside a drawer.** Date pickers in a `MoreDetailDrawer`'s body — the
  * same place `Select` had to stop portalling. The previous picker's
- * calendar was portalled out of the drawer, where vaul left it
+ * calendar was portalled out of the drawer, where the drawer left it
  * `pointer-events: none`: no day could be clicked. These render inline:
  * pick a date and press OK, and Escape closes the picker alone. The drawer
- * is a containing block for `position: fixed` (vaul's `will-change`), so
+ * is a containing block for `position: fixed` (the drawer's `will-change`), so
  * the phone's modal and full-screen range picker, and `DatePickerModal`
  * here on a desktop, still have to reach the whole window.
  */

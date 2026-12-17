@@ -83,7 +83,7 @@ opens an M3 modal sheet with the account block in it, rendered as-is:
   covers `collapsed` at 1280px and up too, where the sidebar never
   renders.
 
-Both are vaul drawers, portalled to `document.body` — out of any
+Both are drawers, portalled to `document.body` — out of any
 `transform`ed ancestor a consumer wraps `SideNav` in, and out of the rail
 itself, which is `translate`d to centre it and would otherwise capture a
 `fixed` sheet. Focus moves onto the sheet and stays in it; Escape or the
@@ -113,9 +113,9 @@ The reason is specific. A `fixed` element's containing block is the
 viewport **only** while no ancestor establishes one — and `transform`,
 `filter`, `backdrop-filter`, `contain` and `will-change: transform` all
 do. That is not hypothetical: this package's own `Drawer` is exactly such
-an ancestor, because `vaul` stamps
+an ancestor, because `theme.css` sets
 `[data-vaul-drawer]{will-change:transform}` unconditionally, with no
-state gate. Read it in `vaul/dist/index.mjs`; it is still true. Every
+state gate. Every
 consumer that wraps `SideNav` in a drawer would have re-anchored the rail
 to the drawer's box instead of the viewport.
 

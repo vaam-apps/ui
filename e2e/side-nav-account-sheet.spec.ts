@@ -19,7 +19,7 @@ import { STORY } from "./story-ids";
  * a test that needs it closed closes it.
  *
  * `SideNav` in the phone story sits inside a `will-change: transform`
- * wrapper — vaul's stamp on every drawer — and the rail that opens the
+ * wrapper — the drawer's stamp on every drawer — and the rail that opens the
  * sheet is itself `translate`d. A `fixed` sheet rendered inside either
  * would be laid out against that box instead of the viewport, so the
  * bottom-edge geometry below is also the proof that the sheet is
@@ -29,7 +29,7 @@ import { STORY } from "./story-ids";
 const PHONE = { width: 375, height: 760 };
 const TABLET = { width: 1100, height: 760 };
 
-/** vaul animates the sheet in with a CSS *animation* (keyframes), which
+/** The drawer animates the sheet in with a CSS *animation* (keyframes), which
  * `settleTransitions` deliberately ignores; nothing on these stories runs
  * an endless one, so waiting for all of them is safe here. */
 async function settleAnimations(page: Page) {

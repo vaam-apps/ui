@@ -3,7 +3,7 @@ import { box, openStory, settleTransitions, storyRoot } from "./helpers";
 import { STORY } from "./story-ids";
 
 /**
- * Every `vaul` sheet in the library is an M3 sheet: no outline, rounded
+ * Every sheet in the library is an M3 sheet: no outline, rounded
  * where it meets the screen's interior, `surface-container-low`, and on a
  * phone M3's drag handle. The owner's report was "there's a border,
  * straight lines" — measured here as computed border widths and radii on
@@ -83,7 +83,7 @@ test.describe("M3 sheets: no outline, rounded, surface-container-low", () => {
     });
     expect(look.opacity, "M3's 40% handle").toBe("0.4");
     expect(look.fill).toBe(await resolve(page, "var(--md-sys-color-on-surface-variant)"));
-    // Both edges read in one frame: vaul's entry is a keyframe animation
+    // Both edges read in one frame: the drawer's entry is a keyframe animation
     // (not a transition `settleTransitions` waits for), and two separate
     // reads straddle frames of it.
     const gap = await handle.evaluate(

@@ -624,7 +624,7 @@ const DOCKED =
 
 /*
  * The modal and full-screen layouts are laid out against the window, and
- * `fixed` alone does not promise that: inside a vaul drawer
+ * `fixed` alone does not promise that: inside a drawer
  * (`will-change: transform`, AGENTS.md's trap) `inset-0` is the drawer's
  * box. Measured before this: in a bottom-sheet drawer on a 375px phone, the
  * "centred" modal centred on the drawer and put OK 400px below the bottom
@@ -1169,7 +1169,7 @@ function RangePicker({
  * too.
  *
  * Escape is caught at the window in the capture phase, the one listener
- * guaranteed to run before Radix's (a vaul drawer's), and both marked
+ * guaranteed to run before Radix's (a drawer's), and both marked
  * handled and stopped there. Either alone keeps the drawer open — Radix,
  * like Headless UI, ignores an Escape that is already `defaultPrevented`,
  * and a stopped one never reaches it — measured by removing each in turn;
@@ -1191,7 +1191,7 @@ function RangePicker({
  * its pointer-up and touch-end are `preventDefault`ed — Headless UI skips
  * a handled one, and a handled touch-end makes no click at all — and its
  * click is also stopped, which is where Radix decides a touch dismissal.
- * Only the click is stopped: vaul releases a drag on the pointer-up, and a
+ * Only the click is stopped: the drawer releases a drag on the pointer-up, and a
  * drawer that never saw it would go on following the pointer.
  */
 /**
@@ -1210,7 +1210,7 @@ function RangePicker({
  *   it to, where the browser's own focus change used to move it to
  *   `<body>` (found in review).
  * - its click is stopped at **`<html>`**, in capture — after the document.
- *   Radix's dismissable layer (a vaul drawer, a consumer's Radix dialog)
+ *   Radix's dismissable layer (a drawer, a consumer's Radix dialog)
  *   watches clicks at the document in capture and again in bubble, and
  *   reads one it saw only in capture as intercepted: it does not dismiss.
  *   Stopped at the window, Radix saw nothing at all and stayed armed, and

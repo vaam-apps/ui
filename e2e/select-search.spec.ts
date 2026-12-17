@@ -285,7 +285,7 @@ test.describe("searchable, inside a drawer", () => {
   }
 
   test("full-screen means the viewport, not the drawer", async ({ page }) => {
-    // `inset-0` inside vaul's transformed drawer resolved against the
+    // `inset-0` inside a transformed drawer resolved against the
     // drawer: a 301px-tall "full screen". Pinned to the bottom, `100dvh`.
     await openInDrawer(page);
     const rect = await box(surface(page));

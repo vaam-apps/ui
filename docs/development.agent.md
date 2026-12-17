@@ -115,8 +115,8 @@ mistakes them for colours. `src/lib/cn.test.ts` pins both.
 
 **`position: fixed` is not relative to the viewport if any ancestor has
 `transform`, `filter`, `backdrop-filter`, `contain` or
-`will-change: transform`.** `vaul` stamps `will-change: transform` on every
-drawer unconditionally, so `SideNav`'s floating rails are portalled to
+`will-change: transform`.** The drawer sets `will-change: transform` on every
+drawer unconditionally (`theme.css`), so `SideNav`'s floating rails are portalled to
 `document.body`. If you add anything `fixed`, assume a consumer wrapped you
 in a drawer.
 

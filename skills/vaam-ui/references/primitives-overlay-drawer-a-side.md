@@ -60,11 +60,11 @@ but a `SelectContent` is still a dropdown (a docked search view if
 searchable), and a `SelectDropdown` is a dropdown at every width.
 
 One limitation to know before you pick the quick one for a background
-task: `modal={false}` in vaul 1.1.2 removes the dim and the pointer
-blocking, but Radix's focus trap and `aria-modal="true"` underneath it are
-unconditional. So an undimmed quick drawer is still keyboard-trapped and
-still announced as modal. That is the library's limitation, verified in
-vaul's own source, not a gap left open on purpose.
+task: `modal={false}` on the drawer root removes the dim and stops an
+outside press from closing it, but Radix's focus trap and
+`aria-modal="true"` underneath it are unconditional. So an undimmed quick
+drawer is still keyboard-trapped and still announced as modal. That is a
+known limit, not a gap left open on purpose.
 
 ```tsx
 const [selected, setSelected] = useState<string | null>(null);
@@ -97,7 +97,7 @@ const [confirming, setConfirming] = useState(false);
 </MoreDetailDrawer>
 ```
 
-**Never open a `Dialog` from inside an open drawer.** vaul's content
+**Never open a `Dialog` from inside an open drawer.** The drawer's content
 mounts a trapped, document-level focus scope regardless of `modal`, and
 Headless UI's dialog always portals to its own sibling root — so the trap
 pulls focus straight back out of the portal and the confirmation never
@@ -106,7 +106,7 @@ Render it *instead of* the drawer's body (and drop the drawer's `footer`,
 since `InlineConfirm` brings its own action row).
 
 That includes `SideNav`'s `accountSlot`: below 1280px it renders in the
-toolbar's More sheet, which is a vaul drawer. A `ConfirmDialog` opened
+toolbar's More sheet, which is a drawer. A `ConfirmDialog` opened
 from Sign out there was measured opening under the sheet's scrim, where a
 click or a tap cannot reach its buttons (`primitives-layout.md`,
 "`accountSlot` below 1280px — the More sheet").
@@ -138,23 +138,23 @@ UI-shaped: they take **`asChild`**, not `as`.
 </Drawer>
 ```
 
-`DrawerTitle` and `DrawerDescription` are not decoration — vaul renders
-Radix's dialog content underneath, which warns in dev without a title, and
+`DrawerTitle` and `DrawerDescription` are not decoration — the drawer
+renders Radix's dialog content, which warns in dev without a title, and
 without a description `aria-describedby` points at nothing.
 
 **Pass `direction="right"` if you keep `DrawerContent`'s default
 placement.** `DrawerContent` is CSS-positioned at the right edge
-(`inset-y-0 right-0`, `max-w-[560px]`), but vaul's `direction` prop
+(`inset-y-0 right-0`, `max-w-[560px]`), but the root's `direction` prop
 defaults to `"bottom"` and is what selects the open/close keyframes and
 the drag axis. Left unset, a right-hand panel slides in vertically and
 drags on the wrong axis. (This is a real mismatch: `drawer.tsx`'s
-top-of-file comment claims the direction defaults to `"right"`, and vaul's
-own types and the same file's later comment both say `"bottom"`.)
+top-of-file comment claims the direction defaults to `"right"`, and the
+root's own default and the same file's later comment both say `"bottom"`.)
 
 Do not render `DrawerPortal` or `DrawerOverlay` yourself — `DrawerContent`
 renders both, and a second portal is the bug you get for trying.
 
-**If you ever put `SideNav` inside a drawer:** vaul stamps
+**If you ever put `SideNav` inside a drawer:** the drawer sets
 `will-change: transform` on the drawer, and that establishes a containing
 block for `fixed` descendants. The nav's rails are portalled to
 `document.body` precisely so this cannot reach them; if you hand-roll a

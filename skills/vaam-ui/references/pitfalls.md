@@ -144,7 +144,7 @@ top moves 1:1 with the page — measured 72 → −228 on a 300px scroll.
 
 `transform`, `filter`, `backdrop-filter`, `contain` and
 `will-change: transform` each establish a containing block for `fixed`
-descendants — and `vaul` stamps `will-change: transform` on every drawer.
+descendants — and the drawer sets `will-change: transform` on every drawer.
 The rails are portalled to `document.body` precisely so this cannot
 happen; if you re-implement a floating element yourself, assume a
 consumer wrapped you in a drawer.

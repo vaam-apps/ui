@@ -6,7 +6,7 @@
  * `date-picker.tsx`): the same drawer, the same question.
  *
  * Why an event registry rather than "is a select open right now": Radix's
- * dismissable layer (under vaul) does not judge a pointer-down outside the
+ * dismissable layer (inside a drawer) does not judge a pointer-down outside the
  * drawer when it happens. It dispatches `onPointerDownOutside` on the
  * **`click`** that follows — measured in `Select`'s "Inside a drawer"
  * story at 375px, for a mouse as well as a touch: pointerdown 5ms,

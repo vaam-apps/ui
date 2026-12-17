@@ -62,7 +62,7 @@ switch from a plain picker to a searchable one.
   corners and scrim.
 
 All three render **inline, not portalled** — a correctness fix, not a
-preference: Headless UI's portalled options land outside a vaul drawer's
+preference: Headless UI's portalled options land outside a drawer's
 focus trap, where they never become usable. So they all work inside a
 `Drawer`. The dropdown (and the docked search view) is nonetheless
 `position: fixed`, placed under its trigger by Floating UI, so a scrolling

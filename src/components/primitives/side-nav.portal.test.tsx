@@ -11,7 +11,7 @@ import { SideNav } from "./side-nav";
  * `smallScreen="floating"` renders the rail `fixed`. A `fixed` element's
  * containing block is the viewport **only** while no ancestor establishes
  * one — and `transform`, `filter`, `backdrop-filter`, `contain` and
- * `will-change: transform` all do. That is not a hypothetical: `vaul`
+ * `will-change: transform` all do. That is not a hypothetical: the drawer
  * stamps `[data-vaul-drawer]{will-change:transform}` unconditionally, so
  * every consumer that wraps this component in a drawer would have
  * re-anchored the rail to the drawer's box. The portal is the fix, and
@@ -254,7 +254,7 @@ describe("the floating rail escapes its wrapper without duplicating the landmark
    * the caller's tree. This is that half, observable without layout.
    */
   it("opens its sheet in a portal on body, outside the rail and the caller's transformed wrapper", async () => {
-    // vaul reads `matchMedia('(display-mode: standalone)')` when it opens;
+    // the sheet's engine may read `matchMedia` when it opens;
     // jsdom has none.
     const original = Object.getOwnPropertyDescriptor(window, "matchMedia");
     if (typeof window.matchMedia !== "function") {

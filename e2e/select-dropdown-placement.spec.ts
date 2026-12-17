@@ -122,7 +122,7 @@ test("with too little room on either side, it stays on the window, shorter", asy
 test("inside a drawer, whose transform makes it the containing block, it still lands under its trigger", async ({
   page,
 }) => {
-  // vaul stamps `will-change: transform` on the drawer, so a `fixed`
+  // a drawer has `will-change: transform`, so a `fixed`
   // dropdown inside it is positioned against the drawer, 600px in from
   // the window's left edge at this width — coordinates taken from the
   // viewport would put it that far off.
