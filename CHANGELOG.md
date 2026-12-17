@@ -13,6 +13,13 @@ decision the way the prose below does. The tradeoff is recorded in the
 pull request that made this change.
 -->
 
+## [0.7.0](https://github.com/vaam-apps/ui/compare/v0.6.0...v0.7.0) (2026-12-17)
+
+
+### Features
+
+* **drawer:** run on Radix Dialog, drop vaul ([#49](https://github.com/vaam-apps/ui/issues/49)) ([9560378](https://github.com/vaam-apps/ui/commit/9560378477a482437e24e6b35a6a59e5e18b1557))
+
 ## [0.6.0](https://github.com/vaam-apps/ui/compare/v0.5.0...v0.6.0) (2026-12-17)
 
 
