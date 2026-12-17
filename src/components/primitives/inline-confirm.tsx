@@ -9,10 +9,10 @@ import { Button } from "./button";
  * A confirmation rendered **inline**, inside the caller's own DOM subtree —
  * never a portal, never a second `Dialog`/`FocusScope`. Exists specifically
  * to replace a centered `Dialog` nested inside an open `QuickDetailDrawer` /
- * `MoreDetailDrawer` (`vaul`), which is permanently broken: see
+ * `MoreDetailDrawer`, which is permanently broken: see
  * `frontends/apps/admin/app/gallery/page.tsx`'s own
  * `NestedDialogInDrawerRegression` writeup for the full root-cause
- * investigation (`vaul`'s `Content` mounts a trapped, document-level
+ * investigation (the drawer's `Content` mounts a trapped, document-level
  * `@radix-ui/react-focus-scope` `FocusScope` regardless of `dimmed`/`modal`,
  * and Headless UI's `Dialog` always portals to its own sibling
  * `#headlessui-portal-root` — so the trap yanks focus straight back out of

@@ -26,7 +26,7 @@ import { cn } from "../../lib/cn";
  * The second: this cannot hit the bug that made `Select` unusable inside a
  * drawer for its entire existence (#315). Headless UI's `Listbox` portals
  * its options to a top-level sibling of `<body>`, which lands outside
- * vaul's Radix focus trap and stalls the enter transition —
+ * the drawer's Radix focus trap and stalls the enter transition —
  * `opacity: 0`, `pointer-events: none`, measured live. `RadioGroup`
  * renders inline with no portal and no transition, so there is no
  * equivalent failure available to it. For a small vocabulary inside a

@@ -1,21 +1,26 @@
 "use client";
 
 import { forwardRef, type ReactNode } from "react";
-import { Drawer as DrawerPrimitive } from "vaul";
 import { cn } from "../../lib/cn";
+import { DrawerPrimitive } from "../../lib/drawer-core";
 import { wasPointerDownUnderOpenSelect } from "../../lib/select-dismissal";
 import { XIcon } from "../icons/icons";
 
-// vaul is standalone. **`direction` defaults to `"bottom"`** — vaul's, not
-// ours; this comment said `"right"` for a while and the same file
-// contradicts it 110 lines down, where the reasoning behind
-// `QuickDetailDrawer`/`MoreDetailDrawer` fixing the prop is written out.
+// The drawer runs on Radix Dialog (`lib/drawer-core.tsx`), with a pointer-
+// event drag on top; it used to run on `vaul`, which is unmaintained.
+// **`direction` defaults to `"bottom"`**, as it did under `vaul`: it picks the
+// entrance keyframes and the drag axis, not the position.
 //
 // The mismatch is not cosmetic: `DrawerContent` is CSS-positioned at the
-// right edge, but vaul reads `direction` to choose its keyframes and its
-// drag axis. A generic `<Drawer>` with no `direction` therefore sits on
-// the right and animates and drags vertically. Pass `direction="right"`
-// for a side drawer, or use the two compositions below, which fix it.
+// right edge, but `direction` decides the keyframes and the drag axis. A
+// generic `<Drawer>` with no `direction` therefore sits on the right and
+// animates and drags vertically. Pass `direction="right"` for a side
+// drawer, or use the two compositions below, which fix it.
+//
+// `Drawer` takes `open`, `defaultOpen`, `onOpenChange`, `onClose`, `modal`,
+// `dismissible`, `direction`, `handleOnly`, `closeThreshold` and `autoFocus`.
+// `vaul`'s snap points, background scaling and nested roots are not carried
+// over; nothing in this package used them.
 //
 // This generic composition (`Drawer`/`DrawerTrigger`/`DrawerClose`/
 // `DrawerContent`) is unchanged by console-redesign.md §6.4/D14 — it is
@@ -43,7 +48,7 @@ DrawerOverlay.displayName = "DrawerOverlay";
 
 /**
  * A drawer must not dismiss on a tap that belonged to a `Select` open
- * inside it. Radix (under vaul) treats a tap on the listbox's scrim above
+ * inside it. Radix treats a tap on the listbox's scrim above
  * the drawer as a pointer-down outside the drawer, and — measured, at
  * 375px in `Select`'s "Inside a drawer" story — that tap closed the
  * listbox *and* the drawer. `SelectContent` notes every such pointer-down
@@ -95,13 +100,10 @@ export const DrawerContent = forwardRef<
 ));
 DrawerContent.displayName = "DrawerContent";
 
-/** Not previously exported — `vaul`'s `Content` renders Radix Dialog's
- * `Content` underneath (`vaul/dist/index.js` imports `@radix-ui/react-
- * dialog` directly and forwards its `Content`/`Title`/`Description`), so
- * Radix's own "DialogContent requires a DialogTitle" dev warning applies
- * here exactly as it does to `primitives/dialog.tsx`. `QuickDetailDrawer`/
- * `MoreDetailDrawer` below always render one; exported separately too for
- * any future one-off use of the generic `DrawerContent` above. */
+/** Radix Dialog's `Title`: its "DialogContent requires a DialogTitle" dev
+ * warning applies here exactly as it does to `primitives/dialog.tsx`.
+ * `QuickDetailDrawer`/`MoreDetailDrawer` below always render one; exported
+ * separately too for any one-off use of the generic `DrawerContent` above. */
 export const DrawerTitle = forwardRef<
   React.ElementRef<typeof DrawerPrimitive.Title>,
   React.ComponentPropsWithoutRef<typeof DrawerPrimitive.Title>
@@ -135,82 +137,48 @@ DrawerDescription.displayName = "DrawerDescription";
 // QuickDetailDrawer / MoreDetailDrawer (console-redesign.md §3, D14, §5)
 // ---------------------------------------------------------------------
 //
-// The design doc's own §6.4 sketch of this file was explicitly flagged as
-// unverified ("the mechanism is now known and worth checking before this
-// sketch is trusted verbatim") for two independent reasons, both checked
-// directly against `vaul@1.1.2`'s compiled source
-// (`node_modules/vaul/dist/index.js`) before writing this, not assumed:
+// 1. **No JS viewport read (D12).** Every breakpoint switch below is a plain
+//    Tailwind `md:` variant, so both variants render identically on the
+//    server and on the client's first paint. A deep-linked `?panel=<id>`
+//    drawer can be `open` on the very first server render (D14), so the
+//    first paint has to be right, not just eventually correct.
 //
-// 1. **The `useMediaQuery` call the sketch used is gone (D12).** No JS
-//    viewport read of any kind happens in this file — every breakpoint
-//    switch below is a plain Tailwind `md:` variant, so both variants
-//    render identically on the server and on the client's first paint.
+// 2. **One drawer cannot itself be "bottom on phone, right on desktop".**
+//    `direction` is not a CSS concern: it picks the entrance keyframes and
+//    the drag axis. Rather than read the viewport to choose one (banned, and
+//    the same hydration-mismatch shape D12 fixed once), both drawers below
+//    **fix `direction` to `"bottom"` unconditionally** and let plain `md:`
+//    classes handle *position*, matching `side-nav.tsx`'s `GroupSection`
+//    ("two parallel trees... not one tree whose content changes based on a
+//    JS-read viewport width").
 //
-// 2. **A single `vaul` `Drawer.Root` cannot itself be "bottom on phone,
-//    right on desktop" — its `direction` prop is not a CSS concern.** It
-//    drives real per-instance state: which axis (`translate3d(0,y,0)` vs
-//    `(x,0,0)`) the built-in open/close keyframes and the live drag-follow
-//    math use (`isVertical(direction)`, `getTranslate(el, direction)`,
-//    throughout `dist/index.js`). The sketch never set `direction` at all
-//    (it left every caller to supply it on a separately-rendered `<Drawer>`
-//    Root, which — combined with `direction`'s own default of `"bottom"` —
-//    means the sketch's "more details" `Content` would in practice always
-//    have inherited `"bottom"` regardless of viewport anyway). Rather than
-//    read the viewport to pick a direction (banned, and also the same
-//    hydration-mismatch shape D12 already fixed once — a deep-linked
-//    `?panel=<id>` drawer can be `open` on the very first server render,
-//    per D14, so the first paint has to be right, not just eventually
-//    correct after an effect), both drawers below **fix `direction` to
-//    `"bottom"` unconditionally** and let plain `md:` classes handle
-//    *position* — matching this file's own established, precedented
-//    pattern for a responsive split that can't be one reactive value
-//    (`side-nav.tsx`'s `GroupSection`: "two parallel trees... not one tree
-//    whose content changes based on a JS-read viewport width").
+//    The accepted cost: the entrance (`drawer-from-bottom`, in `theme.css`)
+//    plays at every breakpoint, including the `md:` right-panel position, so
+//    the panel's entrance motion is vertical though its resting position is
+//    a right-hand edge. A competing `transition` was rejected: Radix's
+//    `Content` is not in the DOM until `open`, so a transition has no prior
+//    node to start from, while the keyframe plays on a fresh node. If this
+//    reads as wrong once seen live, replace the keyframes, not layer a
+//    transition.
 //
-//    The one real, accepted cost of fixing `direction`: `vaul`'s own
-//    open/close animation (`slideFromBottom`/`slideToBottom`, a vertical
-//    `translate3d`) plays at every breakpoint, including the `md:` right-
-//    panel position — so the panel's *entrance motion* is vertical even
-//    though its *resting position* is a right-hand edge. This was
-//    deliberately not "fixed" by layering a second, horizontal CSS
-//    `transition` on top keyed off `data-[state=]`: `vaul`'s animation is
-//    a real `@keyframes` `animation`, which (unlike a plain `transition`)
-//    correctly plays on a freshly-inserted node — Radix's `Content` isn't
-//    in the DOM at all until `open`, so a competing `transition`-based
-//    replacement would very likely not animate on *open* at all (no prior
-//    DOM node to transition *from*) while still fighting the real
-//    animation for the `transform` property. Keeping `vaul`'s own,
-//    already-correct mechanism and accepting a vertical entrance for the
-//    desktop panel is the smaller, more honest compromise, and it costs no
-//    extra CSS (constraint 7). If this reads as wrong once seen live,
-//    revisit by disabling it explicitly (`data-vaul-animate="false"` is
-//    force-overridable via a prop — `Content`'s `...rest` spreads *after*
-//    vaul's own default in `dist/index.js`) and shipping a real
-//    `@keyframes`-based replacement, not a `transition`.
-//
-//    Fixing `direction` also fixes the *drag* gesture to the vertical
-//    axis everywhere. Left alone, that would make a click-drag inside the
-//    desktop panel (e.g. selecting text) register as a vertical swipe
-//    attempt. Closed with `handleOnly` on the `Root` (drag can only start
-//    from a `Drawer.Handle`) plus rendering that handle only below `md:` —
-//    so desktop has no drag surface at all (pointer/click/Escape/overlay
-//    close it instead), and phone keeps a real, correctly-axised drag
-//    handle, which is also what §3's own mobile paragraph asks for ("...
-//    with a drag handle").
+//    Fixing `direction` also fixes the *drag* to the vertical axis
+//    everywhere. A click-drag inside the desktop panel (selecting text, say)
+//    would register as a swipe. Closed with `handleOnly` on the `Root` (a
+//    drag can only start on the handle) plus rendering the handle only below
+//    `md:`, so desktop has no drag surface at all and phone keeps a real,
+//    correctly-axised handle, which is also what §3's mobile paragraph asks
+//    for ("... with a drag handle").
 //
 // Both variants are otherwise identical in mechanism and differ only in
 // the two things §3/D14 make load-bearing: `dimmed` (renders an
-// `Overlay` and sets `vaul`'s own `modal` prop — verified live in
-// `dist/index.js` that `modal` is what actually gates both the
-// background `pointer-events`/scroll-lock behaviour *and*, independently,
-// whether an `Overlay` should render at all; Radix's own focus trap and
-// `aria-modal="true"` are unconditional either way — `vaul` never forwards
-// its `modal` prop down to `@radix-ui/react-dialog`'s `Root`, which keeps
-// its own default of `true` regardless. So "quick details" is visually and
-// interactively lighter — no dim, background stays scrollable/clickable —
-// but is exactly as keyboard-trapped and exactly as announced to a screen
-// reader as "more details" is; that's a real, verified limitation of
-// `vaul@1.1.2`, not a gap left open on purpose) and `contentClassName`
+// `Overlay` and sets the root's `modal` prop, which gates the scrim and
+// whether an outside press dismisses; Radix's own focus trap, scroll lock
+// and `aria-modal="true"` are unconditional either way, because the root
+// never hands `modal` down to Radix's `Root`. So "quick details" is
+// visually lighter — no dim, an outside press does not close it — but is
+// exactly as keyboard-trapped and exactly as announced to a screen reader
+// as "more details" is; a limitation carried over from `vaul`, not a gap
+// left open on purpose) and `contentClassName`
 // (width/inset/radius/border, per D14's own two size ranges).
 //
 // # Below `md:`, this panel forces comfortable density — deliberately,
@@ -350,15 +318,8 @@ function DetailDrawerContent({
       modal={dimmed}
       dismissible
       handleOnly
-      // vaul defaults this to `false` (`onOpenAutoFocus` is pre-vented
-      // unless the caller opts in) — verified in `dist/index.js`'s `Root`
-      // default parameters. Without it, opening either drawer would leave
-      // keyboard focus sitting on whatever triggered it instead of moving
-      // into the panel, which is a real, checkable regression from plain
-      // Radix `Dialog` behaviour (its own default *does* auto-focus
-      // `Content`) — set explicitly so focus genuinely lands inside the
-      // drawer the moment it opens, not just gets trapped there once the
-      // user starts tabbing.
+      // Focus lands inside the panel the moment it opens, as plain Radix
+      // `Dialog` does, not just trapped there once the user starts tabbing.
       autoFocus
     >
       <DrawerPrimitive.Portal>
@@ -440,32 +401,19 @@ function DetailDrawerContent({
               no drag surface at all (see this file's own header comment
               for why: `direction` is fixed to "bottom", so a desktop drag
               would otherwise compute against the wrong axis).
-              **`!` (Tailwind v4 important) is load-bearing here, not
-              decorative — found live, not assumed:** `vaul` injects
-              `[data-vaul-handle]{display:block; ...}` into a `<style>` tag
-              it appends to `<head>` itself (`dist/index.js`'s own
-              `__insertCSS`), at the same specificity as a plain `md:hidden`
-              utility and *after* Tailwind's build-time stylesheet in
-              cascade order — so a bare `md:hidden` lost the tie and the
-              handle stayed visible at desktop width, confirmed by
-              inspecting `getComputedStyle(...).display` in a real browser
-              at 1280px before this fix, and confirmed gone after it.
-              **The same injected rule also sets `background`, `opacity`
-              and `height`, and it won those too** — this handle carried
-              `bg-edge-strong` for its whole life and never painted it.
-              Measured at 375px: `rgb(226, 226, 228)` at opacity 0.7 in
-              *both* themes, 32×5 — which on the light theme's
-              `rgb(236, 238, 242)` sheet is a handle nobody can see.
-              So every property vaul writes is `!` here, and the values
-              are M3's `DragHandle` (`SheetDefaults.kt`): 32×4
+              **The `!` (Tailwind v4 important) is a leftover, kept because
+              it is harmless:** under `vaul`, an unlayered rule it injected
+              into `<head>` beat a plain `md:hidden`, and also set the
+              handle's `background`, `opacity` and `height`, so a plain
+              utility lost every one of them. The handle's default look now
+              sits in `@layer components` in `theme.css`, where a utility
+              wins, but the `!` stays so a consumer's own unlayered rule does
+              not undo it. The values are M3's `DragHandle` (`SheetDefaults.kt`): 32×4
               (`SheetBottomTokens.DockedDragHandleWidth`/`Height`) in
               `OnSurfaceVariant` at 40% (`DockedDragHandleOpacity`),
               22dp above it (`DragHandleVerticalPadding`) and 22dp below
               — 6px of margin plus the header row's own 16px. The same
-              handle `Select`'s phone sheet draws. The opacity is the
-              spec's again now that the sheet is `surface-container-low`:
-              the full-opacity handle above was a fix for vaul's own 0.7
-              grey, not a reading of M3. */}
+              handle `Select`'s phone sheet draws. */}
           <DrawerPrimitive.Handle className="mt-[22px] mb-1.5 h-1! w-8! shrink-0 rounded-full! bg-on-surface-variant! opacity-40! md:hidden!" />
 
           {/* No divider under the header or over the footer: M3's sheets
@@ -536,8 +484,7 @@ function DetailDrawerContent({
 /**
  * **Quick details** (§3, D14) — a peek at one row's state without leaving
  * the list. Narrow (`420–480px` at `md`+), undimmed (background stays
- * legible and, per `vaul`'s own `modal={false}` behaviour verified above,
- * scrollable/clickable — matching the Mercury reference, §1.4), no route
+ * legible, and an outside press does not close it — matching the Mercury reference, §1.4), no route
  * ownership: the caller owns `open`/`onOpenChange` from local state (e.g.
  * "which row id is selected"), and losing it on refresh is expected and
  * fine (reopening is one click on the same row).
@@ -569,7 +516,7 @@ export function QuickDetailDrawer(props: DetailDrawerProps) {
  * A destructive-confirmation step opened *from inside* this drawer uses
  * **`InlineConfirm`**, not a nested `Dialog`. This paragraph used to say
  * the opposite, citing a z-index fix; `inline-confirm.tsx` documents that
- * composition as broken for a reason no z-index reaches — vaul holds a
+ * composition as broken for a reason no z-index reaches — Radix holds a
  * document-level focus scope while Headless UI's dialog portals to its
  * own root, so the two fight over focus and the inner dialog cannot be
  * operated. `InlineConfirm` exists precisely because of it, and the story

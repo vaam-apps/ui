@@ -16,7 +16,7 @@ const DROPDOWN_MIN_HEIGHT = 200;
  * dialog's own scrolling body, measured at 1280px: one row showing of a
  * 346px-tall search view, the rest clipped by a 156px dialog. `fixed`
  * escapes every ancestor that clips, and Floating UI resolves it against
- * the right box when an ancestor *is* a containing block — vaul stamps
+ * the right box when an ancestor *is* a containing block — the drawer stamps
  * `will-change: transform` on every drawer (AGENTS.md's trap), so inside
  * one the coordinates are the drawer's, not the viewport's. What `fixed`
  * cannot escape is an ancestor that is both: a containing block that also

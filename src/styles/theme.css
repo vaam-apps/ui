@@ -2868,6 +2868,178 @@
 }
 
 /* ---------------------------------------------------------------------------
+ * Drawer: entrance, exit and the grab bar.
+ *
+ * `DrawerContent` and the two detail drawers (`lib/drawer-core.tsx`) mark
+ * themselves `data-vaul-drawer` and carry their edge in
+ * `data-vaul-drawer-direction`; this is the motion for those. It is the
+ * stylesheet `vaul` used to inject into `<head>` at run time, now static, so
+ * a strict CSP needs no `style-src` exception for it and the reduced-motion
+ * rule below no longer has to out-shout an injected sheet.
+ *
+ * Radix keeps a closing drawer mounted until its exit animation ends, which
+ * is why the `closed` state names a keyframe at all. The exit starts from
+ * `--drawer-drag-from`, set when a drag closes the sheet, so it carries on
+ * from where the finger let go instead of snapping back first.
+ *
+ * Layered, so a utility class on the element still wins: the handle's own
+ * size and colour are `!`-marked in the components, which is now redundant
+ * and harmless.
+ * ------------------------------------------------------------------------- */
+@layer components {
+  [data-vaul-drawer] {
+    touch-action: none;
+    will-change: transform;
+    transition: transform 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+    animation-duration: 0.5s;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  [data-vaul-drawer][data-vaul-drawer-direction="bottom"][data-state="open"] {
+    animation-name: drawer-from-bottom;
+  }
+  [data-vaul-drawer][data-vaul-drawer-direction="bottom"][data-state="closed"] {
+    animation-name: drawer-to-bottom;
+  }
+  [data-vaul-drawer][data-vaul-drawer-direction="top"][data-state="open"] {
+    animation-name: drawer-from-top;
+  }
+  [data-vaul-drawer][data-vaul-drawer-direction="top"][data-state="closed"] {
+    animation-name: drawer-to-top;
+  }
+  [data-vaul-drawer][data-vaul-drawer-direction="left"][data-state="open"] {
+    animation-name: drawer-from-left;
+  }
+  [data-vaul-drawer][data-vaul-drawer-direction="left"][data-state="closed"] {
+    animation-name: drawer-to-left;
+  }
+  [data-vaul-drawer][data-vaul-drawer-direction="right"][data-state="open"] {
+    animation-name: drawer-from-right;
+  }
+  [data-vaul-drawer][data-vaul-drawer-direction="right"][data-state="closed"] {
+    animation-name: drawer-to-right;
+  }
+
+  /* The sheet's own colour extends past its edge, so an overscroll or a
+     drag never shows the page through a gap. */
+  [data-vaul-drawer]::after {
+    content: "";
+    position: absolute;
+    background: inherit;
+  }
+  [data-vaul-drawer][data-vaul-drawer-direction="top"]::after {
+    inset: auto 0 100% 0;
+    height: 200%;
+  }
+  [data-vaul-drawer][data-vaul-drawer-direction="bottom"]::after {
+    inset: 100% 0 auto 0;
+    height: 200%;
+  }
+  [data-vaul-drawer][data-vaul-drawer-direction="left"]::after {
+    inset: 0 100% 0 auto;
+    width: 200%;
+  }
+  [data-vaul-drawer][data-vaul-drawer-direction="right"]::after {
+    inset: 0 auto 0 100%;
+    width: 200%;
+  }
+
+  [data-vaul-overlay] {
+    animation-duration: 0.5s;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  [data-vaul-overlay][data-state="open"] {
+    animation-name: drawer-fade-in;
+  }
+  [data-vaul-overlay][data-state="closed"] {
+    animation-name: drawer-fade-out;
+  }
+
+  [data-vaul-handle] {
+    display: block;
+    position: relative;
+    opacity: 0.7;
+    margin-inline: auto;
+    height: 5px;
+    width: 32px;
+    border-radius: 1rem;
+    touch-action: pan-y;
+  }
+  [data-vaul-handle]:hover,
+  [data-vaul-handle]:active {
+    opacity: 1;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    [data-vaul-drawer] {
+      user-select: none;
+    }
+  }
+}
+
+@keyframes drawer-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes drawer-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes drawer-from-bottom {
+  from {
+    transform: translate3d(0, 100%, 0);
+  }
+}
+@keyframes drawer-from-top {
+  from {
+    transform: translate3d(0, -100%, 0);
+  }
+}
+@keyframes drawer-from-left {
+  from {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+@keyframes drawer-from-right {
+  from {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+@keyframes drawer-to-bottom {
+  from {
+    transform: var(--drawer-drag-from, translate3d(0, 0, 0));
+  }
+  to {
+    transform: translate3d(0, 100%, 0);
+  }
+}
+@keyframes drawer-to-top {
+  from {
+    transform: var(--drawer-drag-from, translate3d(0, 0, 0));
+  }
+  to {
+    transform: translate3d(0, -100%, 0);
+  }
+}
+@keyframes drawer-to-left {
+  from {
+    transform: var(--drawer-drag-from, translate3d(0, 0, 0));
+  }
+  to {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+@keyframes drawer-to-right {
+  from {
+    transform: var(--drawer-drag-from, translate3d(0, 0, 0));
+  }
+  to {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+/* ---------------------------------------------------------------------------
  * Reduced motion, once, for everything.
  *
  * Before this rule the library honoured the preference in exactly two
@@ -2877,15 +3049,15 @@
  * width transition, every `transition-colors` in the tree.
  *
  * A component-by-component sweep cannot fix that, and this is the reason
- * the rule lives here instead: **`vaul` injects its own keyframes into a
- * `<style>` tag it appends to `<head>` at runtime** (`dist/index.js`'s
- * `__insertCSS`). No class this package writes can reach them. A global
- * rule can.
+ * the rule lives here instead: a global rule reaches every animation a
+ * consumer or a library adds later, including ones this stylesheet never
+ * names.
  *
  * `0.01ms` rather than `0`, deliberately: a zero-duration transition
- * never fires `transitionend`, and code that waits for one — `vaul`
- * closes on it — would hang forever with the drawer stranded open. This
- * is the standard idiom for exactly that reason.
+ * never fires `transitionend`, and code that waits for one would hang
+ * forever with the thing stranded open. This is the standard idiom for
+ * exactly that reason; Radix's `Presence`, which keeps a closing drawer
+ * mounted until its exit animation ends, is one such waiter.
  *
  * It is a blunt instrument and it reaches a consumer's own animations
  * too. That is the intended reading of the preference: the user asked
@@ -2903,13 +3075,11 @@
   *::before,
   *::after {
     /* `!important` is the mechanism, not a shortcut. This rule has to beat
-       a Tailwind `duration-*` utility, a daisyUI component transition, and
-       `vaul`'s runtime-injected `<head>` keyframes — none of which this
-       stylesheet can outrank by specificity or layer, because one of them
-       is not in the cascade until the drawer mounts. Suppressed with a
-       reason rather than worked around; the standard reduced-motion reset
-       uses the same idiom for the same reason. */
-    /* biome-ignore lint/complexity/noImportantStyles: must outrank utilities and vaul's injected keyframes */
+       a Tailwind `duration-*` utility, a daisyUI component transition and
+       the drawer's own keyframes above, whatever layer each sits in.
+       Suppressed with a reason rather than worked around; the standard
+       reduced-motion reset uses the same idiom for the same reason. */
+    /* biome-ignore lint/complexity/noImportantStyles: must outrank utilities and component keyframes */
     animation-duration: 0.01ms !important;
     /* biome-ignore lint/complexity/noImportantStyles: see above */
     animation-iteration-count: 1 !important;

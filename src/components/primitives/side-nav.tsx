@@ -4,8 +4,8 @@ import { Disclosure, DisclosureButton, DisclosurePanel } from "@headlessui/react
 import type { ComponentType, MouseEvent, ReactNode } from "react";
 import { useEffect, useId, useState } from "react";
 import { createPortal } from "react-dom";
-import { Drawer as DrawerPrimitive } from "vaul";
 import { cn } from "../../lib/cn";
+import { DrawerPrimitive } from "../../lib/drawer-core";
 import { wasPointerDownUnderOpenSelect } from "../../lib/select-dismissal";
 import { ChevronDownIcon, MoreVerticalIcon } from "../icons/icons";
 import {
@@ -70,11 +70,11 @@ export interface SideNavProps {
    * when the sheet opens and unmounts when it closes, so `useState` inside
    * the slot starts over on every open.
    *
-   * The sheet is a vaul (Radix) modal, so the library's drawer rule holds
+   * The sheet is a Radix modal, so the library's drawer rule holds
    * for everything inside it: confirm with `InlineConfirm`, not a
    * `Dialog`. Measured in review with a `ConfirmDialog` behind the account
    * block's Sign out, at 375 and 1100px: it opened *under* the sheet's
-   * scrim — the hit test at its confirm button returned vaul's overlay, and
+   * scrim — the hit test at its confirm button returned the drawer's overlay, and
    * a click never reached it — and only the keyboard could press it. The
    * same `ConfirmDialog` from the 1440px sidebar worked. `Select`,
    * `DatePicker` and `RadioGroup` render inline and work in the sheet.
@@ -89,9 +89,9 @@ export interface SideNavProps {
    * `fixed` pill, and a `fixed` element's containing block is the
    * nearest ancestor with a `transform`, `filter`, `backdrop-filter`,
    * `contain` **or `will-change: transform`**. This package's own
-   * `Drawer` is exactly that ancestor — `vaul` stamps
+   * `Drawer` is exactly that ancestor — `theme.css` sets
    * `[data-vaul-drawer]{will-change:transform}` unconditionally, with no
-   * state gate (still true; read it in `vaul/dist/index.mjs`) — so the
+   * state gate — so the
    * rail used to re-anchor to the drawer instead of the viewport for the
    * one consumer documented to nest this component inside one.
    *
@@ -879,13 +879,13 @@ const NAV_SHEET_SURFACE: Record<"bottom" | "side", string> = {
  *   bottom sheet, are this library's reading of those sources rather than
  *   anything androidx states for a floating toolbar.
  *
- * # Engine: vaul, as `DetailDrawerContent` uses it
+ * # Engine: the library's drawer, as `DetailDrawerContent` uses it
  *
- * `vaul`'s `Drawer` (Radix `Dialog` underneath) rather than Headless UI's
+ * `Drawer` (Radix `Dialog` underneath) rather than Headless UI's
  * `Dialog`, for two reasons already paid for elsewhere in this library:
  *
  * - **It is the engine the library's drawers already use.** A Headless UI
- *   dialog inside a vaul drawer fights it for focus and cannot be operated
+ *   dialog inside a drawer fights it for focus and cannot be operated
  *   (`MoreDetailDrawer`'s doc); two Radix layers stack instead. That is
  *   the mechanism, not something this component's tests exercise: what
  *   they exercise is the containing-block half below, with `SideNav`
@@ -902,7 +902,7 @@ const NAV_SHEET_SURFACE: Record<"bottom" | "side", string> = {
  * - **It escapes containing blocks by portal.** `DrawerPrimitive.Portal`
  *   puts the sheet in `document.body`, beside the rails. That is not
  *   optional twice over: a consumer's `transform`/`will-change` ancestor
- *   (vaul's own drawer — `SideNavProps.smallScreen`'s doc) would capture a
+ *   (this package's own drawer — `SideNavProps.smallScreen`'s doc) would capture a
  *   `fixed` sheet, and so would **the rail it opens from**, which is
  *   itself `translate`d to centre it (`-translate-x-1/2`,
  *   `-translate-y-1/2`) — a `fixed` sheet rendered inside the rail would
@@ -920,11 +920,11 @@ const NAV_SHEET_SURFACE: Record<"bottom" | "side", string> = {
  * bottom sheet
  * drags from its handle only (`handleOnly`, as `DetailDrawerContent`), so
  * a drag inside the account block — selecting the email — is not a
- * dismissal. vaul's own release thresholds decide a drag, not androidx's
+ * dismissal. The drawer's own release thresholds decide a drag, not androidx's
  * 56dp/125dp (`SelectModalHandle` has those); a library choice, shared
  * with `DetailDrawerContent`. The drawer has no handle and does not
  * drag — M3's can be swiped shut; here the scrim and Escape close it, a
- * library choice that keeps vaul's drag to the one sheet with a handle.
+ * library choice that keeps the drawer's drag to the one sheet with a handle.
  *
  * The sheet is named "More", after the control, with a visually hidden
  * title: M3 draws neither sheet with a headline.
@@ -950,7 +950,7 @@ function NavSheet({
     <DrawerPrimitive.Root
       open={open}
       onOpenChange={setOpen}
-      // vaul's `direction` is not a CSS concern: it picks the entrance
+      // `direction` is not a CSS concern: it picks the entrance
       // keyframes and the drag axis (`drawer.tsx`'s header has the
       // detail), so each presentation passes its own.
       direction={presentation === "bottom" ? "bottom" : "left"}
@@ -980,12 +980,11 @@ function NavSheet({
           // the first Tab reaches the first row. Radix's `Content` is
           // already `tabIndex={-1}`, so it can take focus.
           //
-          // This handler is also why the root needs no `autoFocus`. vaul
-          // cancels Radix's open auto-focus unless that prop is set, but
-          // it calls this first (`onOpenAutoFocus` in
-          // `vaul/dist/index.mjs`), and this focuses the sheet either way;
-          // the prop was here once, and removing it left the keyboard test
-          // in `e2e/side-nav-account-sheet.spec.ts` green.
+          // This handler is also why the root needs no `autoFocus`: the
+          // drawer calls it first and this focuses the sheet either way. The
+          // prop was here once, back when `vaul` cancelled Radix's auto-focus
+          // unless it was set; removing it left the keyboard test in
+          // `e2e/side-nav-account-sheet.spec.ts` green.
           onOpenAutoFocus={(event) => {
             event.preventDefault();
             (event.currentTarget as HTMLElement | null)?.focus({ preventScroll: true });
@@ -997,10 +996,8 @@ function NavSheet({
             // M3's `DragHandle` (`SheetDefaults.kt`): 32×4
             // (`SheetBottomTokens.DockedDragHandleWidth`/`Height`) in
             // `OnSurfaceVariant`, 22dp above and below
-            // (`DragHandleVerticalPadding`). Every property vaul's injected
-            // `[data-vaul-handle]` rule also sets is `!`, for the reason
-            // `DetailDrawerContent`'s handle records: that rule is
-            // unlayered, so it beats a plain utility. 18px of margin below
+            // (`DragHandleVerticalPadding`). The `!` on the handle's properties is
+            // there for the reason `DetailDrawerContent`'s handle records. 18px of margin below
             // plus the list's 4px of top padding make M3's 22dp to the
             // first row; the 4px is where that row's focus ring (2px
             // outline, 2px offset) draws, inside the list's scroll box
@@ -1009,10 +1006,10 @@ function NavSheet({
           )}
           <div
             className={cn(
-              // `select-text`: vaul makes its drawer `user-select: none`
+              // `select-text`: the drawer is `user-select: none`
               // under a fine pointer, which would leave the signed-in
-              // email uncopyable. Set on this child because vaul's rule
-              // on the drawer itself is unlayered and wins there.
+              // email uncopyable. Set on this child, not on the drawer, which
+              // `theme.css` sets `user-select: none` on.
               "flex min-h-0 flex-1 select-text flex-col gap-2 overflow-y-auto overscroll-contain px-3",
               // M3's `ItemPadding` is 12dp either side; the bottom inset
               // keeps the last row clear of a home indicator.

@@ -349,7 +349,7 @@ describe("the skill documents every public export", () => {
       "component. `Badge` itself is documented; the table is an implementation seam.",
     buttonVariants: "As `badgeVariants`, for `Button`.",
     DrawerPortal:
-      "A re-export of vaul's own Portal. `DrawerContent` renders one internally, so a " +
+      "A re-export of Radix Dialog's own Portal. `DrawerContent` renders one internally, so a " +
       "consumer using it directly would mount two.",
     DrawerOverlay: "As `DrawerPortal` — `DrawerContent` renders one already.",
   };

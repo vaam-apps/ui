@@ -622,7 +622,7 @@ async function openAccountSheet(presentation: "bottom" | "side") {
  * `/routes` is one of the overflowed destinations, so "More" wears the
  * current-page pill, and the sheet marks Routes as the current row.
  *
- * `SideNav` sits inside a `will-change: transform` wrapper here — vaul's
+ * `SideNav` sits inside a `will-change: transform` wrapper here — the drawer's
  * own stamp on every drawer, and the containing-block trap AGENTS.md
  * names. The sheet is portalled to `document.body`, so it still lands on
  * the viewport's bottom edge; `e2e/side-nav-account-sheet.spec.ts`

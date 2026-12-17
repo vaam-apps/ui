@@ -697,9 +697,9 @@ export function SelectModalHandle({ className }: { className?: string | undefine
 
 /**
  * Closes an open listbox *without* an Escape, for the one place an Escape
- * cannot do it: inside a `vaul` drawer.
+ * cannot do it: inside a drawer.
  *
- * Radix, under vaul, listens for Escape on the document in the capture
+ * Radix, under the drawer, listens for Escape on the document in the capture
  * phase — before the listbox's own handler — and whichever way it
  * decides, it leaves the event `defaultPrevented`: dismissing the drawer
  * calls `preventDefault()`, and a caller that declines the dismissal has
@@ -768,7 +768,7 @@ function SelectPopup({
   // Escape, caught at the window in the capture phase — the one listener
   // guaranteed to run before Radix's — when it is aimed at this open
   // popup or at its own trigger. The listbox engine only needs this inside
-  // a vaul drawer (everywhere else Headless UI's own Escape handling is
+  // a drawer (everywhere else Headless UI's own Escape handling is
   // left alone); the combobox engine always takes it, because its field
   // unmounts with the popup and nothing else would put focus back.
   // The sheet's drag handle dismisses with a synthetic Escape, so it goes
@@ -910,7 +910,7 @@ function SelectPopup({
           //
           // Headless UI's `anchor` prop portals the options into
           // `#headlessui-portal-root`, a top-level sibling of `<body>`. Inside a
-          // `vaul` drawer that is fatal: vaul's `Content` mounts a Radix
+          // drawer that is fatal: the drawer's `Content` mounts a Radix
           // `FocusScope` with `trapped: true`, a document-level `focusin`
           // listener that force-refocuses back into the drawer the instant
           // focus lands outside it. The portaled listbox is outside, so its
@@ -1123,7 +1123,7 @@ const LISTBOX_SURFACE: Record<SelectPresentation, string> = {
  *
  * "Full-screen" is written as *pinned to the bottom edge, `100dvh` tall*
  * rather than `inset-0`, for the reason the sheet's doc gives about
- * drawers: inside a `vaul` drawer a `fixed` element resolves against the
+ * drawers: inside a drawer a `fixed` element resolves against the
  * drawer, and `inset-0` there covered only the drawer — measured at 375px,
  * a 301px-tall "full screen" over the drawer's own sheet. Every drawer here
  * reaches the viewport's bottom edge below `sm`, so bottom-anchored and a
@@ -1215,10 +1215,10 @@ const COMBOBOX_SCROLL: Record<SelectPresentation, string> = {
  * # Why the same element, and why that is safe inside a drawer
  *
  * Everything the `portal={false}` comment in `SelectPopup` says still
- * holds, so the sheet cannot be portalled either: inside a `vaul` drawer
+ * holds, so the sheet cannot be portalled either: inside a drawer
  * it would land outside the drawer's focus trap and never open. It
  * stays in the tree and turns `fixed` instead. A `fixed` element inside
- * a `vaul` drawer resolves against the drawer, not the viewport
+ * a drawer resolves against the drawer, not the viewport
  * (`[data-vaul-drawer]` is `will-change: transform` —
  * `SideNavProps.smallScreen`'s doc has the mechanism), which would be
  * fatal for a centred dialog and is harmless here: below `sm`, every
@@ -1267,7 +1267,7 @@ const COMBOBOX_SCROLL: Record<SelectPresentation, string> = {
  *
  * # Inside a drawer: one dismissal, not two
  *
- * Radix (under vaul) listens for Escape on the document in the capture
+ * Radix (inside a drawer) listens for Escape on the document in the capture
  * phase and for pointer-downs outside the drawer — so an Escape meant for
  * this listbox, the handle's own synthetic Escape, or a tap on the scrim
  * above the drawer each closed the *drawer* too, and focus landed on
@@ -1278,7 +1278,7 @@ const COMBOBOX_SCROLL: Record<SelectPresentation, string> = {
  * it). Either way the listbox closes alone, focus returns to its trigger,
  * and the next Escape closes the drawer.
  *
- * `data-vaul-no-drag` keeps vaul from treating a drag on the handle, or
+ * `data-vaul-no-drag` keeps the drawer from treating a drag on the handle, or
  * a scroll of the list, as a drag of the drawer underneath. Without it,
  * in the generic `DrawerContent` (which is not `handleOnly`), a 30px drag
  * of the handle moved the drawer 40px and the sheet 60px — twice the

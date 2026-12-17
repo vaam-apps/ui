@@ -328,7 +328,7 @@ export const DisabledAndScrolling: Story = {
  * The regression this component's `portal={false}` exists to prevent.
  *
  * Headless UI's `anchor` prop portals the options to a top-level sibling
- * of `<body>`. Inside a `vaul` drawer that is fatal: vaul mounts a
+ * of `<body>`. Inside a drawer that is fatal: the drawer mounts a
  * trapped Radix `FocusScope` that force-refocuses back into the drawer
  * the instant focus lands outside it, so a portaled listbox stalled
  * mid-transition at `opacity: 0` and never became usable — every select
@@ -539,7 +539,7 @@ export const PhoneBottomSheetShortList: Story = {
 
 /**
  * A `Select` in the **generic** `Drawer` — which, unlike the two detail
- * drawers, is not `handleOnly`: vaul lets a drag start anywhere in it.
+ * drawers, is not `handleOnly`: the drawer lets a drag start anywhere in it.
  * At phone width, dragging the select sheet's handle (or scrolling its
  * list) used to drag the drawer underneath as well — a 30px drag moved
  * the drawer 40px and the sheet 60px, and a long one closed the drawer.

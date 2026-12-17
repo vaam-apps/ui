@@ -306,7 +306,7 @@ test.describe("a sheet inside a drawer dismisses alone", () => {
   }
 
   /**
-   * Radix, under vaul, listens for Escape on the document in the capture
+   * Radix, under the drawer, listens for Escape on the document in the capture
    * phase and for pointer-downs outside the drawer — so each of these used
    * to close the drawer along with the listbox, leaving focus on
    * `<body>` (`drawer.tsx`'s `selectIsOpen`).
@@ -365,7 +365,7 @@ test.describe("a sheet inside a drawer dismisses alone", () => {
     expect(top.y, "there is page above the drawer to tap").toBeGreaterThan(80);
     await page.mouse.click(PHONE.width / 2, top.y / 2);
     await expect(page.getByRole("listbox")).toHaveCount(0);
-    // `data-state`, and after vaul's 500ms exit: a closing drawer is
+    // `data-state`, and after the drawer's 500ms exit: a closing drawer is
     // still *visible* for its whole exit animation, which is how this
     // test first passed while the drawer was in fact closing — Radix
     // flips `data-state` to `closed` the moment it dismisses.
@@ -382,7 +382,7 @@ test.describe("a sheet inside a drawer dismisses alone", () => {
     const sheet = page.getByRole("listbox");
     await expect(sheet).toBeVisible();
     await settleTransitions(page);
-    // vaul opens with a CSS *animation*, which `settleTransitions` does
+    // The drawer opens with a CSS *animation*, which `settleTransitions` does
     // not wait for, so read the drawer's resting box only once two reads
     // agree — a read mid-slide measured a 124px "drag" that never was.
     let before = await box(drawer);

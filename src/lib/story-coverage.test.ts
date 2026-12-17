@@ -38,12 +38,16 @@ const SRC = fileURLToPath(new URL("..", import.meta.url));
  */
 const EXEMPT: Record<string, string> = {
   DrawerPortal:
-    "Re-export of vaul's own Portal. `DrawerContent` already renders it internally, so a " +
+    "Re-export of Radix Dialog's own Portal. `DrawerContent` already renders it internally, so a " +
     "story that also wrapped one would mount two portals and paint two overlays. Exported " +
     "for a caller composing a bespoke content element.",
   DrawerOverlay:
     "Same as DrawerPortal — `DrawerContent` renders one already; a second would double the " +
     "scrim.",
+  DrawerPrimitive:
+    "Not a component — the internal engine namespace (`lib/drawer-core.tsx`: Radix Dialog plus the " +
+    "pointer drag) that `drawer.tsx` and `side-nav.tsx` build on. It is not exported from the " +
+    "package; every drawer story renders it through `DrawerContent` and the detail drawers.",
   PRESS_SHAPE_MORPH:
     "Not a component — a shared Tailwind class-string fragment (`press-shape.ts`) for the M3 " +
     "Expressive press-shape morph, consumed by `Button`, `DialogClose`, the toast dismiss " +
