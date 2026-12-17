@@ -1,10 +1,10 @@
 "use client";
 
-import { X } from "lucide-react";
 import { forwardRef, type ReactNode } from "react";
 import { Drawer as DrawerPrimitive } from "vaul";
 import { cn } from "../../lib/cn";
 import { wasPointerDownUnderOpenSelect } from "../../lib/select-dismissal";
+import { XIcon } from "../icons/icons";
 
 // vaul is standalone. **`direction` defaults to `"bottom"`** — vaul's, not
 // ours; this comment said `"right"` for a while and the same file
@@ -503,7 +503,7 @@ function DetailDrawerContent({
               // writer.
               className="relative shrink-0 rounded-full p-1 text-subtle-foreground transition-colors hover:bg-surface-3 hover:text-foreground [--tap-rest:-4px] [--tap-size:24px] tap-target"
             >
-              <X size={16} strokeWidth={1.5} />
+              <XIcon size={16} />
             </DrawerPrimitive.Close>
           </div>
 

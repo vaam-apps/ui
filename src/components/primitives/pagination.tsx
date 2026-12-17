@@ -1,8 +1,8 @@
 "use client";
 
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { cn } from "../../lib/cn";
+import { ChevronLeftIcon, ChevronRightIcon } from "../icons/icons";
 import { Button } from "./button";
 
 export interface PaginationProps {
@@ -91,7 +91,7 @@ export function Pagination({
           disabled={onPrevious === undefined}
           aria-label="Previous page"
         >
-          <ChevronLeft size={14} strokeWidth={1.5} />
+          <ChevronLeftIcon size={14} />
           Previous
         </Button>
         <Button
@@ -102,7 +102,7 @@ export function Pagination({
           aria-label="Next page"
         >
           Next
-          <ChevronRight size={14} strokeWidth={1.5} />
+          <ChevronRightIcon size={14} />
         </Button>
       </div>
     </nav>

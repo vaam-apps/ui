@@ -1,7 +1,7 @@
-import { Info } from "lucide-react";
 import type { ReactNode } from "react";
 import { cn } from "../../lib/cn";
 import { formatAbsolute, formatElapsed } from "../../lib/format-instant";
+import { InfoIcon } from "../icons/icons";
 import { Skeleton } from "../primitives/skeleton";
 import { StateMark } from "../status/state-mark";
 import type { StatusSystem } from "../status/status-tokens";
@@ -66,7 +66,7 @@ function AnnotationNode({ text }: { text: string }) {
   return (
     <li className="relative flex gap-3 pb-4 pl-0">
       <div className="flex w-4 shrink-0 justify-center">
-        <Info size={14} strokeWidth={1.5} className="mt-0.5 text-muted-foreground" />
+        <InfoIcon size={14} className="mt-0.5 text-muted-foreground" />
       </div>
       {/* `font-italic italic`: this is the case `--font-italic` exists
           for (see `theme.css`'s comment on the four voices) — the note

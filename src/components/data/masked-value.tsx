@@ -1,10 +1,10 @@
 "use client";
 
-import { Eye, EyeOff } from "lucide-react";
 import { useState } from "react";
 import { cn } from "../../lib/cn";
 import { maskSecret } from "../../lib/mask-secret";
 import { PRESS_SHAPE_MORPH } from "../../lib/press-shape";
+import { EyeIcon, EyeOffIcon } from "../icons/icons";
 import { CopyButton } from "./copy-button";
 
 export interface MaskedValueProps {
@@ -159,7 +159,7 @@ export function MaskedValue({
             PRESS_SHAPE_MORPH,
           )}
         >
-          {revealed ? <EyeOff size={12} strokeWidth={1.5} /> : <Eye size={12} strokeWidth={1.5} />}
+          {revealed ? <EyeOffIcon size={12} /> : <EyeIcon size={12} />}
         </button>
       )}
       {copyable && <CopyButton value={value} label={`Copy ${label}`} />}

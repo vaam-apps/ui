@@ -1,8 +1,8 @@
 "use client";
 
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import { DayPicker, type DayPickerProps } from "react-day-picker";
 import { cn } from "../../lib/cn";
+import { ChevronLeftIcon, ChevronRightIcon } from "../icons/icons";
 
 export type CalendarProps = DayPickerProps & { className?: string | undefined };
 
@@ -201,9 +201,9 @@ export function Calendar({
         // attribute; the button carries the state.
         Chevron: ({ orientation, disabled: _disabled, ...iconProps }) =>
           orientation === "left" ? (
-            <ChevronLeft size={24} strokeWidth={1.5} {...iconProps} />
+            <ChevronLeftIcon size={24} {...iconProps} />
           ) : (
-            <ChevronRight size={24} strokeWidth={1.5} {...iconProps} />
+            <ChevronRightIcon size={24} {...iconProps} />
           ),
       }}
       {...props}

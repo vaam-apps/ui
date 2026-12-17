@@ -64,9 +64,13 @@ application already has all of them and two copies of any of them is a bug:
 
 Everything else the library uses ships as an ordinary dependency and installs
 itself: `@headlessui/react`, `@radix-ui/react-dialog`, `class-variance-authority`,
-`clsx`, `cmdk`, `lucide-react`, `react-day-picker`, `tailwind-merge` and `vaul`.
+`clsx`, `cmdk`, `react-day-picker`, `tailwind-merge` and `vaul`.
 You do not install those, and you should not import from them directly to reach
 a component this package already wraps.
+
+Icons are [Feather](https://feathericons.com) (MIT), copied into the package, so
+there is no icon dependency to install. A `NavItem` icon is any component that
+takes `size` and `className`, so your own Feather icons work there.
 
 Tailwind v4 is a hard floor rather than a preference. The token layer is written
 as `@theme` / `@theme inline` blocks and daisyUI v5 theme plugins, neither of

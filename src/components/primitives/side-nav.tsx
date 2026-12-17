@@ -1,13 +1,13 @@
 "use client";
 
 import { Disclosure, DisclosureButton, DisclosurePanel } from "@headlessui/react";
-import { ChevronDown, MoreVertical } from "lucide-react";
 import type { ComponentType, MouseEvent, ReactNode } from "react";
 import { useEffect, useId, useState } from "react";
 import { createPortal } from "react-dom";
 import { Drawer as DrawerPrimitive } from "vaul";
 import { cn } from "../../lib/cn";
 import { wasPointerDownUnderOpenSelect } from "../../lib/select-dismissal";
+import { ChevronDownIcon, MoreVerticalIcon } from "../icons/icons";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -23,8 +23,8 @@ import {
 export interface NavItem {
   label: string;
   href: string;
-  /** Any lucide-react icon component. Typed structurally so this file
-   * doesn't need to depend on `lucide-react`'s own exported icon type name. */
+  /** Any icon component, such as a Feather one. Typed structurally so this file
+   * needn't name an icon library's type. */
   icon: ComponentType<{ size?: number; className?: string; "aria-hidden"?: boolean | "true" }>;
 }
 
@@ -432,7 +432,7 @@ function GroupSection({
               <div className="flex flex-col gap-0.5">
                 <DisclosureButton className="flex items-center justify-between gap-2 rounded-field px-3 py-1.5 text-left text-caption text-subtle-foreground uppercase tracking-wide hover:text-foreground">
                   <span className="min-w-0 truncate">{group.label}</span>
-                  <ChevronDown
+                  <ChevronDownIcon
                     size={14}
                     aria-hidden="true"
                     className={cn(
@@ -958,7 +958,7 @@ function NavSheet({
     >
       <DrawerPrimitive.Trigger aria-label="More" data-side-nav-more="" className={trigger.target}>
         <span aria-hidden="true" data-toolbar-item="" className={trigger.container}>
-          <MoreVertical size={24} aria-hidden="true" />
+          <MoreVerticalIcon size={24} aria-hidden="true" />
         </span>
       </DrawerPrimitive.Trigger>
       <DrawerPrimitive.Portal>
@@ -1390,7 +1390,7 @@ function HorizontalRail({
           <DropdownMenu>
             <DropdownMenuTrigger aria-label="More destinations" className={more.target}>
               <span aria-hidden="true" data-toolbar-item="" className={more.container}>
-                <MoreVertical size={24} aria-hidden="true" />
+                <MoreVerticalIcon size={24} aria-hidden="true" />
               </span>
             </DropdownMenuTrigger>
             {/* `anchor="top end"`: this toolbar is pinned to the bottom of
