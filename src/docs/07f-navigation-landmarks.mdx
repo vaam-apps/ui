@@ -1,0 +1,28 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Navigation landmarks" />
+
+# One landmark displayed, three carry the label
+
+All three shapes are `<nav aria-label="Primary">`. The rails were plain `<div>`s
+until the a11y gate noted that below 640px the in-flow `<nav>` is
+`display: none`, leaving a phone's navigation outside any landmark.
+
+Three same-named landmarks is safe only because exactly one is displayed, their
+breakpoint gates being complements. jsdom applies no CSS, so axe sees all three
+and reports `landmark-unique`: a real false positive. That one rule is disabled
+in that one jsdom block, with the reason written down.
+
+The invariant was once pinned on the breakpoint gates in
+`side-nav.portal.test.tsx`, which checks the two *rails'* class strings. It
+passed for two releases while the in-flow `<nav>` had no `hidden` below 1280px:
+a zero-width box, still a second exposed `Primary` landmark. So it now lives
+where it is observable. `e2e/side-nav-bands.spec.ts` counts exposed `Primary`
+landmarks and runs `landmark-unique` in Chromium at 375, 700, 1100 and 1280px,
+and failed at the first three before the fix.
+
+The rails carry `data-floating-rail`. It is a stable hook, not a test wart:
+the subtree is portalled, so it is the one part of `SideNav` a caller can't
+reach through their own element, and the portal test and a consumer's
+`body > [data-floating-rail]` override both need it. Layout classes would break
+both silently on a style change.

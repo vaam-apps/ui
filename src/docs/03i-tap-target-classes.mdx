@@ -1,0 +1,27 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Tap target classes" />
+
+# Tap target classes and properties
+
+- **`.tap-target`**: a control in normal flow. Reserves as margin, then covers.
+- **`.tap-target-anchored`**: a control absolutely positioned against its
+  container's edge. Covers without reserving (margin would move the box); the
+  container must make room.
+
+|Property|Default|Meaning|
+|---|---|---|
+|`--tap-size`|`48px`|Resting border-box size (48 reserves nothing)|
+|`--tap-w`, `--tap-h`|size|Per-axis size. `Switch`: 36 x 20, so 6px a side across, 14px down|
+|`--tap-rest`|`0px`|Resting margin, spent at density 0; `.tap-target` only (`-4px` on icons)|
+|`--tap-border`|`0px`|Host border width; a pseudo-element resolves insets from the padding edge|
+|`--tap-room-*`|`9999px`|Anchored only: how far the cover may reach toward an anchored edge|
+
+`Checkbox` and `Switch` need `--tap-border`, else the cover lands 2px short. A
+clamped `--tap-room-*` side doesn't shrink the target: the opposite side absorbs
+it. Only `DatePicker`'s Clear declares one (`--tap-room-right: 8px`).
+`.tap-target` sets symmetric `--tap-cover-*`, so room properties can't reach an
+in-flow control. One once did, desyncing `MaskedValue`'s cover into a 384px²
+collision with `CopyButton`. `e2e/tap-targets.spec.ts` tests all four sides.
+
+Continued: [Tap target examples](?path=/docs/docs-tap-target-examples--docs).

@@ -1,0 +1,28 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Gates colour and coverage" />
+
+# Gates: colour and coverage
+
+**`src/lib/contrast.test.ts`: a declared token that is illegible.** Parses
+`theme.css`, measures every foreground on every surface in both themes,
+including translucent fills composited below. Written first for the light
+palette. Asserts the roster and the three text tiers **by name**. See
+[the contrast gate](?path=/docs/docs-the-contrast-gate--docs).
+
+**`src/lib/a11y.test.tsx`: a control that renders and is unreachable.** Mounts
+with `createRoot` in `act` and runs axe. Client render, since Headless UI wires
+`aria-labelledby` in an effect and static markup gave false violations.
+`color-contrast` is disabled explicitly (jsdom has no CSS). Details in
+[Accessibility](?path=/docs/docs-accessibility-axe-gate--docs).
+
+**`src/lib/story-coverage.test.ts`: an export nobody looks at.** Fails when an
+exported component is in no story file. The gallery once lived in a consuming
+app, claimed to render every export, and missed **thirteen**, three with live
+rendering bugs. This makes drift a build failure. It is coarse on purpose: the identifier appears in a story, not that it
+mounts. Exemptions carry reasons, and **a stale exemption fails too**.
+
+**`src/lib/cn.test.ts`: a class deleted on the way out.** Pins the merge,
+including [the registration bug](?path=/docs/docs-type-registration-bug--docs).
+Also pins `btn-primary` and `btn-outline` as orthogonal in daisyUI 5
+(`.btn-outline` reads the variable `.btn-primary` sets), and the radius case.

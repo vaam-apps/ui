@@ -1,173 +1,21 @@
-import { Meta, Canvas } from "@storybook/addon-docs/blocks";
-import * as StatusPillStories from "../components/status/status-pill.stories";
-import * as StateChipStories from "../components/status/state-chip.stories";
+import { Meta } from "@storybook/addon-docs/blocks";
 
 <Meta title="Docs/Status system" />
 
 # The status system
 
-An operator console exists to answer one question about one record out of
-a hundred thousand: *what happened to it, and does anybody need to do
-something?* Every screen in such a console answers that question
-somewhere — in a table column, in a detail header, on a timeline row, in
-a toast. The status system is how those answers stay the same answer.
+Every screen of an operator console answers *what happened to this record, and
+does anybody need to do something?* in a column, a header, a timeline row or a
+toast. The status system keeps those answers the same answer.
 
-The premise is narrow and it is the reason the rest of this page is
-possible: **a state's presentation is declared once, as data, and several
-components render it.** The alternative — each call site picking a colour
-and a word — is not a style problem. It is how the same failure appears
-as an amber chip on one screen, a red badge on another, and the word
-"error" on a third, and how a reader learns that the console's colours
-cannot be trusted and starts reading every label instead.
+**A state's presentation is declared once, as data, and several components
+render it.** Per-call-site colour and word is how one failure becomes an amber
+chip here, a red badge there and "error" elsewhere, until readers distrust the
+colours.
 
-This page continues on [Status axes and attention](?path=/docs/docs-status-axes-and-attention--docs).
+Next: [three components](?path=/docs/docs-status-components--docs),
+[accessible name](?path=/docs/docs-status-accessible-name--docs),
+[the tooltip gap](?path=/docs/docs-status-tooltip-gap--docs),
+[axes and attention](?path=/docs/docs-status-axes-and-attention--docs).
 
-## A status system is one state machine's presentation
-
-`defineStatusSystem` takes a table mapping every state a machine can be
-in to nine fields. The library owns the vocabulary and the rendering.
-**The table belongs to the application**, because what a state *means* is
-domain knowledge and this package has none.
-
-```tsx
-import { createStatusPill, defineStatusSystem } from "@vaam-apps/ui";
-
-export const ORDER_STATUS = defineStatusSystem({
-  authorising: {
-    family: "in-flight", silhouette: "circle", mark: "ring",
-    hue: "parked", filled: false, attention: "quiet",
-    label: "Authorising",
-    tooltip: "Sent to the payer's bank. Waiting for them to approve it.",
-  },
-  disputed: {
-    family: "unresolved", silhouette: "diamond", mark: "question",
-    hue: "uncertain", filled: false, attention: "loud",
-    label: "Disputed", tooltip: "The payer opened a chargeback.",
-  },
-});
-
-export const OrderStatusPill = createStatusPill(ORDER_STATUS);
-```
-
-`defineStatusSystem` is the identity function at runtime. It exists
-purely so `S` is inferred from the object's own keys — without it a
-caller writes `const X: StatusSystem<"a" | "b"> = {…}` and repeats every
-key in the annotation. `createStatusPill` then binds the table to a
-component whose `state` prop accepts exactly those literals, so passing a
-job state to an order pill is a compile error rather than an
-`undefined` dereference at render time.
-
-## Three components, one table
-
-<Canvas of={StatusPillStories.EveryState} />
-
-**`StatusPill`** is the canonical representation: glyph, label, attention
-treatment, and optionally the raw literal and a short mono `detail`
-(`failed · 4xx`). It is typically the most-reused component in a console.
-It takes a `StatusMeta`, not a state literal, which is what lets one
-implementation serve every state machine in an application — it replaced
-three hand-written, near-identical pills that differed only in which
-table they indexed and had already drifted (one set `role="img"`, one did
-not; one supported `interactive`, two did not).
-
-**Two sizes.** `md`, the default, is M3's chip: 32px tall when loud, a
-14px `label-large` label and an 18px glyph. `sm` is the dense pill —
-20px, a 12px caption, a 14px glyph — and it is what a table row wants: a
-column of `md` pills makes every loud row taller than its quiet
-neighbours. `StateChip` takes the same `size`, at 28px and 20px.
-
-<Canvas of={StatusPillStories.Sizes} />
-
-**`StateMark`** is the SVG underneath it: silhouette × interior mark ×
-fill, parameterised on the same `StatusMeta`, pure, and `aria-hidden`.
-The accessible name belongs to the pill, which has the words. Below 12px
-it should not be used at all — the interior mark stops resolving and a
-plain dot would be the more honest thing to draw.
-
-**`StateChip`** is deliberately *not* a status pill. It is the generic
-state-toned chip for everything that is coloured by the status vocabulary
-but is not a state machine: a capability flag, a derived verdict, a
-one-word qualifier. It has no glyph and no per-instance `attention` — its
-`tone` *is* the hue.
-
-<Canvas of={StateChipStories.EveryTone} />
-
-Tone comes from the shared `StatusHue` vocabulary rather than a second
-private list, and that is a repair rather than a design. `StateChip` used
-to carry its own four-tone table transcribed by hand from the same tokens
-`HUE_CLASSES` already held — two copies of one mapping, and the chip's
-copy was missing three hues, so a caller wanting `expired` or `parked`
-had no way to ask and reached for `className` instead. That is the shape
-of every drift this system exists to prevent: a second table, slightly
-behind the first.
-
-## The accessible name is content, not an attribute
-
-This is the part of the status system most worth reading, because the
-bug it describes passes every automated check there is.
-
-`StatusPill` used to render its non-interactive case as `role="img"` with
-a synthetic `aria-label` built from `literal` and `meta.label`. Per the
-`img` role's own semantics that makes the whole subtree a single opaque
-node. So once `detail` and `showLiteral`'s mono text were added, both
-rendered visually and were announced to **nobody** — the `aria-label`
-never grew to include them. `detail` is "4xx", the HTTP code that is the
-entire reason a reader is looking at a failed pill. The interactive case
-was worse in a sharper way: `aria-label` on a focusable element overrides
-content-derived naming outright, so an `interactive` pill's `detail` was
-unreachable even though nothing there claimed a subtree-flattening role
-at all.
-
-The fix drops the role and the synthetic label entirely, and lets the
-name fall out of the pill's actual content the way a `<span>` or
-`<button>` with visible text normally works. `StateMark` is already
-`aria-hidden`; the label, literal and detail spans are read in render
-order; and because `literal` is documented as always part of the name
-whether or not it is *visible*, an `sr-only` span carries it on the
-complementary path.
-
-The alternative — keep `role="img"` and fold everything into a bigger
-`aria-label` — does not survive contact with the API: `detail` is a
-`ReactNode`, arbitrary markup, and there is no reliable way to serialise
-arbitrary children into an attribute. Content-based naming has no such
-limit.
-
-### Why the test asserts the mechanism
-
-**axe reports zero violations on both the broken and the fixed version.**
-Every rule it has is satisfied either way: the element has a role, the
-role has a name, the name is non-empty. "The name omits a fact the
-sighted reader can see" is not a rule, and it cannot be one in general —
-only the component's own contract says `detail` belongs in the name.
-
-So `src/lib/a11y.test.tsx` covers this path twice: once structurally, as
-an axe fixture, and once as a contract, by asserting the *mechanism*
-rather than the outcome — no flattening role, no synthetic label, and the
-two pieces of text reachable as content.
-
-That block is mutation-checked rather than merely green. Restoring
-`role="img"` and the synthetic `aria-label` fails exactly the first two
-cases in it and **nothing else in the suite** — every axe fixture,
-including the `StatusPill` ones, stays green. That measurement is the
-claim, not a prediction about it.
-
-## The gap this system does not close
-
-`meta.tooltip` — the full sentence saying what a state means — is carried
-only by a native `title`. That is mouse-hover-only and reaches neither
-keyboard nor touch users, and it is left that way deliberately rather
-than by omission. `aria-describedby` content is announced automatically
-alongside the name, not on request, so wiring a sentence per state into
-the most-rendered component in a console would make every screen-reader
-pass over a table read a paragraph per row.
-
-What makes that acceptable is the redundancy the rest of this page is
-about: **the state is never solely carried by the tooltip.** Glyph, hue,
-label and `detail` already say what happened through independent
-channels. The tooltip adds the *explanation*, and losing an explanation
-is a smaller failure than losing the fact.
-
-It is still a gap. A real fix is an on-demand disclosure a keyboard or
-touch user can actually reach — this package's own `Popover`, opened on
-focus rather than only on hover — and it is follow-up work, not something
-to bolt onto every row silently.
+Continued: [One state machine's presentation](?path=/docs/docs-one-state-machine-s-presentation--docs).

@@ -1,0 +1,26 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Navigation off-canvas" />
+
+# `smallScreen="off-canvas"`
+
+The opt-in mode: the original full-label accordion tree, groups collapsible via
+a Headless UI `Disclosure` and expanded only if they hold the current route. It
+fills a drawer the caller owns, rather than floating over it.
+
+Differences from the default:
+
+- Every band is in flow, including the 1024 to 1279px icon rail.
+- No rails, no portal, no mount gate: fully server-rendered.
+- `accountSlot` renders in the off-canvas tree below `lg`, in flow. In
+  `"floating"` it renders in the sidebar at 1280px and up, and below that behind
+  More ([account sheet](?path=/docs/docs-navigation-account-sheet--docs)).
+- `collapsed` means nothing: the mode has its own in-flow tree at every width.
+
+**Upgrade hazard:** `"floating"` is now the **default**. A consumer who rendered
+`SideNav` inside their own drawer and passed nothing gets both: their drawer
+(still openable, still empty) *and* a floating rail permanently underneath. Pass
+`smallScreen="off-canvas"` for the single below-`lg` experience.
+
+[**Story: Off-canvas drawer**](?path=/story/primitives-sidenav--off-canvas-drawer),
+the accordion tree in a 300px stand-in drawer.

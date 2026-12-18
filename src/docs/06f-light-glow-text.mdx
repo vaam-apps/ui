@@ -1,0 +1,25 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Light glow text and selectors" />
+
+# Text under the halo
+
+The library puts no text on a halo, but a caller's caption can sit under a
+glowing card. Measured at the worst pixel of the row below, in Chromium:
+
+|Tier|Dark|Light|
+|---|---|---|
+|`--muted-foreground`|4.78:1 at 4px|4.55:1 at 8px|
+|`--subtle-foreground`|from 16px: 4.75:1|from 16px: 4.67:1|
+
+Keep such a caption `muted`, at least `gap-2` from the card. The aurora glow
+failed everywhere: subtle at 3.69:1 and 3.30:1 even at 16px.
+
+## One selector by construction
+
+The old light override, `[data-theme="light"] .aurora-glow` (0,2,0), forced the
+reduced-motion softening to be written for both selectors, because a bare
+`.aurora-glow` in the media query is (0,1,0) and specificity beats order.
+`.instrument-glow` avoids this: the whole shadow list is a per-theme token,
+`--instrument-glow` (and `--instrument-glow-reduced`), so each rule is one
+selector.

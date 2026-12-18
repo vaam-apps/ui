@@ -1,0 +1,26 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Navigation account sheet" />
+
+# With an `accountSlot`, the overflow is a sheet
+
+A `role="menu"` may own only menu items, and Headless UI's `Menu` moves by arrow
+keys and closes on Tab, so a radio group or sign-out form inside one can be
+neither valid nor reached. That left `accountSlot` nowhere below the sidebar:
+`"floating"` mode rendered it at 1280px and up only, and consumers pinned their
+own `fixed` chrome to reach Sign out, which the 288px toolbar then covered.
+
+So with an `accountSlot` the toolbars' last control is **More**, opening an M3
+modal sheet with the account block as-is:
+
+|From|Sheet|Holds|
+|---|---|---|
+|Phone bar|Modal bottom sheet|Destinations that didn't fit, footer items, `accountSlot`. The control shows with overflow *or* an `accountSlot`|
+|Vertical rail|Modal navigation drawer, left, 360px, full height|Every destination labelled under its group, footer items, `accountSlot`. Touch tablets don't hover; also covers `collapsed` at 1280px+|
+
+Both portal to `document.body`, out of `transform`ed ancestors and the
+`translate`d rail, which would capture a `fixed` sheet. Focus moves in and stays;
+Escape or the scrim closes it, returning focus to More. Rows are real anchors in
+M3 navigation-drawer style (56px, fully round, current page in a `primary` pill).
+
+Continued: [Navigation account sheet rules](?path=/docs/docs-navigation-account-sheet-rules--docs).

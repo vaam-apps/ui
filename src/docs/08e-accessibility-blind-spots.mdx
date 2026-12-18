@@ -1,0 +1,33 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Accessibility blind spots" />
+
+# What these gates cannot see
+
+jsdom has no layout or CSS, which excludes:
+
+- **Contrast in situ.** Token pairs are measured as intended, not where a real
+  render put them.
+- **Whether a focus ring is visible.** One can be declared and painted under
+  something.
+- **Clipping by an ancestor's `overflow`.**
+- **Hit-target size.**
+
+Three bugs in one recent cycle were in that set. Having gates is no reason to
+stop looking at renders.
+
+Two blind spots of the same shape:
+
+- A real class can resolve to nothing visible. `calendar.render.test.tsx` found
+  `bg-state-neutral-bg` on a range interior: a real token that is `transparent`,
+  so the band was invisible. Markup proves the class landed; a browser proves it
+  painted.
+- A correctly wired component can be unreachable. `Table` becomes a focusable,
+  named region only once it *measures itself* overflowing, and jsdom reports
+  zero widths, so that branch has no natural coverage.
+  `table.scroll.test.tsx` stubs `ResizeObserver` and the widths to reach it.
+
+A Playwright suite under `e2e/` closes the layout half (in-situ contrast, focus
+ring, clipping, hit-target size) in a real browser against the built Storybook.
+Read this section as what a browser is *needed* for, not what that suite
+asserts.

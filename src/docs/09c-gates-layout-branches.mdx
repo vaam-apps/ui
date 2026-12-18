@@ -1,0 +1,27 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Gates layout branches" />
+
+# Gates: layout and unreachable branches
+
+**`side-nav.portal.test.tsx`: an invariant that escapes the host.** Pins that the
+rails portal to `document.body` even in a transformed ancestor, that their
+breakpoint gates are complements, and that every shape carries the `Primary`
+landmark. The a11y gate can't count landmarks: it audits the host node, and the
+portal escapes it. It can't check that exactly one landmark is *exposed* at a
+width, since jsdom has no CSS; that ran green for two releases while the in-flow
+`<nav>` was a second exposed landmark below 1280px. The count and
+`landmark-unique` now run in Chromium in `e2e/side-nav-bands.spec.ts`. The file
+also turns a citation of a deleted scratch test into a real one, so the claim
+fails with the code.
+
+**`table.scroll.test.tsx`: the branch jsdom can't reach.** `Table` becomes a
+focusable, named region only once it measures itself overflowing, via
+`ResizeObserver`. jsdom has neither layout nor `ResizeObserver`, so the a11y
+fixture always rendered the other branch. The two missing pieces are stubbed
+narrowly, only here. It pins the pairing, easy to get wrong either way:
+
+- `aria-label` on a roleless `<div>` names nothing (the shipped bug).
+- `role="region"` without a name is also wrong.
+- A `tabIndex` with no visible focus state trades one problem for another.
+- A table that fits must gain no tab stop.

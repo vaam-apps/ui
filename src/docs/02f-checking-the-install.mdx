@@ -1,0 +1,16 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Checking the install" />
+
+# Checking the install
+
+Rule out in this order:
+
+1. **Everything unstyled.** `@source` is missing or its path misses your
+   `node_modules`. Mount a `Button` and confirm it has a background.
+2. **Surfaces and text look like stock daisyUI, components styled.** `themes:
+   false` is missing.
+3. **Some tokens resolve, some don't** (`bg-surface-3` transparent,
+   `text-subtle-foreground` inherits). `theme.css` is imported before the plugin
+   or not at all.
+4. **System sans, not Roboto Flex.** Fonts not loaded. Harmless.

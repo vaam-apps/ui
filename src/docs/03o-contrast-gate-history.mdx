@@ -1,0 +1,23 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Contrast gate history" />
+
+# The composited case
+
+The gate first measured bare surfaces only. Extending it to composited grounds
+found two loud pills below AA on `--surface-3`, the row-hover fill: `expired`
+at **4.27:1** and `danger` at **4.36:1**. Both passed on a bare surface. Axe
+missed both, because no story renders a loud pill on a hovered row. The
+original limitation note stays in the file, since that gap is why the block
+exists.
+
+The generated palette is held to the composited check from the start.
+
+## The asymmetry
+
+- In dark, a translucent tint *lightens* the ground under an already-light
+  foreground, so ratios stay comfortable.
+- In light, it *darkens* the ground under an already-dark foreground.
+
+The same palette logic does not transfer between the two themes. Check both
+when you touch either.

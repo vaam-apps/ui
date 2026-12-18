@@ -1,0 +1,25 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Accessibility SideNav audit" />
+
+# The `region` / `landmark-unique` trade in the `SideNav` block
+
+`SideNav` has its own block because the fixture list can't reach it: the rails
+are portalled to `document.body`, outside the `<main>` every other fixture is
+audited in. A fixture for the in-flow sidebar alone would skip both rails and
+read as coverage. So that block audits `document.body`.
+
+That surfaces a real conflict. All three shapes are `<nav aria-label="Primary">`
+and exactly one is displayed (complementary breakpoint gates), but jsdom has no
+CSS, so axe sees three same-named landmarks and reports `landmark-unique`: a
+false positive. The narrow rule is switched off in that one block, reason
+written down, not the whole gate.
+
+The invariant runs in a real browser instead: `e2e/side-nav-bands.spec.ts`
+runs `landmark-unique` at 375, 700, 1100 and 1280px. It once pointed at
+`side-nav.portal.test.tsx`, which pins only the rails' gates as class strings,
+and for two releases the in-flow `<nav>` had no `hidden` below 1280px: a second
+exposed `Primary` landmark. A guard that couldn't see what it was cited for.
+
+`region` stays on. It caught the rails being plain `<div>`s outside any
+landmark, which is why they are `<nav>`.

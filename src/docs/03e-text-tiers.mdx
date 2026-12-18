@@ -1,0 +1,37 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Text tiers" />
+
+# Text tiers
+
+- `--foreground` (`on-surface`): the value a reader came for.
+- `--muted-foreground` (`on-surface-variant`): labels, captions.
+- `--subtle-foreground`: the dimmest tier. M3 stops at two, so this is
+  generated: the dimmest tone of `on-surface-variant` that clears 4.5:1 (AA) on
+  every surface step.
+
+## History of the third tier
+
+`--subtle-foreground` was `#6b727d`: 4.06:1 on the page down to 3.40:1 on a
+hovered row, against the 4.5:1 normal text needs. It sat in 38 places, all 11
+or 12px, so the large-text exception never applied. It shipped for months. The
+Storybook a11y addon found it when fourteen weekday headers of a two-month
+calendar failed at once. Never ship text below AA and call it style.
+
+## Banned on an `InstrumentPanel`
+
+**Never put `text-subtle-foreground` on an `InstrumentPanel`.** A shaped
+ground breaks the assumption that a foreground sits on one known surface. The
+shapes are opaque mixes of `primary-container` (`--instrument-shape`,
+`--instrument-shape-quiet`), so there are exactly three grounds, and
+`contrast.test.ts` measures every tier on each.
+
+|Tier on the clover|Dark|Light|
+|---|---|---|
+|subtle|4.05:1|4.28:1|
+|muted|5.95:1|4.71:1|
+
+The gate also asserts subtle still fails there, so the ban lifts when it stops
+being needed. The panel renders its own caption at `muted`, and `StatusPill`
+does the same under a loud tint. Do likewise on your own shaped surface.
+`.aurora-mesh` (unused now) had the same ban: 4.15:1 and 4.25:1.

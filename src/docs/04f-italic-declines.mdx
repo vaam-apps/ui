@@ -1,0 +1,26 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { StatTile } from "../components/data/stat-tile";
+import { InlineEmptyState } from "../components/patterns/inline-empty-state";
+
+<Meta title="Docs/Italic declines" />
+
+# These decline it
+
+<div data-theme="dark" className="flex flex-col gap-3 rounded-box bg-background p-4">
+  <div className="max-w-xs">
+    <StatTile label="Delivered" value="12,481" caption="98.2% of 12,710 terminal" />
+  </div>
+  <div className="rounded-box border border-edge bg-surface-1 px-4">
+    <InlineEmptyState message="No messages match these filters" />
+  </div>
+</div>
+
+- **`StatTile` caption** stays `font-sans`: "98.2% of 12,710 terminal" is a
+  ratio and "XAF, across all providers" a unit, emitted facts like the mono
+  value above. If a caption is ever somebody's explanation, pass it through a
+  slot that says so; don't reopen the default.
+- **`InlineEmptyState` message** stays `font-sans`: the component describes its
+  own state and nobody addresses anybody. Italic here dilutes the signal.
+
+Don't italicise every small muted string just because italic ones look that
+way. Authorship is the rule, not size or tier.

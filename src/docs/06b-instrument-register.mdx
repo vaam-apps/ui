@@ -1,0 +1,26 @@
+import { Meta, Canvas } from "@storybook/addon-docs/blocks";
+import * as InstrumentPanelStories from "../components/data/instrument-panel.stories";
+
+<Meta title="Docs/Instrument register" />
+
+# The instrument register
+
+<Canvas of={InstrumentPanelStories.AsADashboard} />
+
+`InstrumentPanel` is an M3 Expressive container: `surface-container`, 28px
+corner, 24px padding, **no border, no shadow**. A hairline would make it a big
+card and a shadow would say it floats. Instead: a 4-leaf clover over a quieter
+9-sided cookie (two Expressive shapes) in the top-right corner, and tiles inside
+change. A `StatTile` drops its hairline for filled `surface-container-highest`
+with a 20px corner, and an `emphasized` one grows its figure to display-small.
+
+`Card glow` is the register at card scale, under the same discipline: a glow on
+every card is a glow on none.
+
+<Canvas of={InstrumentPanelStories.GlowAndPlainTogether} />
+
+`Skeleton instrument` is its placeholder. All three draw from `primary-container`,
+with `primary` where a pale role needs depth, so panel, glowing card and
+loading figures read as one kind of surface.
+
+<Canvas of={InstrumentPanelStories.OneRegisterOneHue} />

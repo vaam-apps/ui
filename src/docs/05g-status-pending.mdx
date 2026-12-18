@@ -1,0 +1,18 @@
+import { Meta, Canvas } from "@storybook/addon-docs/blocks";
+import * as StatusPillStories from "../components/status/status-pill.stories";
+
+<Meta title="Docs/Status pending" />
+
+# `pending` is a border, not opacity
+
+The optimistic-transition treatment was `opacity-60`, which put the pill text
+at **2.71:1** on the page, below AA, exactly when a reader most wants to know
+what is happening. The opacity that holds AA is 0.90, where dimming conveys
+nothing. So `pending` is a dashed border at full text contrast, and a quiet
+pill grows the same box a loud one has; otherwise it would be invisible on most
+pills.
+
+Use it only for a transition *this client has itself just requested*. Never
+for "we think this is probably the state".
+
+<Canvas of={StatusPillStories.DetailLiteralAndPending} />

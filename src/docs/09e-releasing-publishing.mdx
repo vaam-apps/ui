@@ -1,0 +1,27 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Releasing publishing" />
+
+# Releasing: publishing is a tag
+
+Tag `vX.Y.Z` matching `package.json`. `.github/workflows/release.yml` runs lint,
+typecheck, tests and the build, validates the tarball, and publishes to npm via
+**Trusted Publishing (OIDC)**: `pnpm publish` with `id-token: write` and no
+`NODE_AUTH_TOKEN`, since the repository holds no npm token. It refuses a tag
+that disagrees with the manifest, and any ref that isn't a `v*` tag.
+
+`release-please.yml` pushes the tag with a **GitHub App token**, not
+`GITHUB_TOKEN`: GitHub suppresses workflow runs triggered by the default token
+(except `workflow_dispatch` and `repository_dispatch`), so that tag would fire
+nothing. An App-token push is a real event and fires `release.yml`'s
+`push: tags:`. Its `workflow_dispatch` stays only as a manual fallback for a
+publish that failed partway.
+
+**Never rename or restructure `release.yml`.** npm's Trusted Publisher is bound
+to this repository plus this exact filename; a rename silently breaks publishing
+until the entry on npmjs.com is repointed. If it must move, repoint first.
+
+A new package name needs one manual first publish (a trusted publisher attaches
+to an existing package): `npm login`, `pnpm install`,
+`pnpm publish --access public`, then add the publisher on npmjs.com. Done for
+`@vaam-apps/ui`.

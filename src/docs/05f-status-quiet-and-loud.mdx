@@ -1,0 +1,21 @@
+import { Meta, Canvas } from "@storybook/addon-docs/blocks";
+import * as StatusPillStories from "../components/status/status-pill.stories";
+
+<Meta title="Docs/Status quiet and loud" />
+
+# Quiet and loud
+
+`attention` is about the *reader's* attention, not the record. Quiet is a glyph
+and a word. Loud adds the hue's tint, a border, and the hue as the 12px label
+colour.
+
+<Canvas of={StatusPillStories.QuietVersusLoud} />
+
+`neutral` and `success` are quiet by construction (`transparent` fill and
+border), so mostly-successful screens are glyphs and words, not green boxes.
+`isQuietHue` sits beside `HUE_CLASSES`. Painting quiet tokens as chrome gives
+an invisible box, as in `RadioGroup`, `ChipSelect`, `StateChip` and
+`InlineBanner`. A box for a quiet hue uses `border-edge` / `bg-surface-2` and
+keeps only the foreground.
+
+Continued: [Status loud costs](?path=/docs/docs-status-loud-costs--docs).

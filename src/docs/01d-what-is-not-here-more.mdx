@@ -1,0 +1,22 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/What is not here, continued" />
+
+# What is not here, continued
+
+- **Syntax colours in `PayloadInspector`.** A rainbow JSON block would be the
+  loudest thing on a screen meant to be read carefully.
+- **Centred empty-state placards.** Empty states are inline lines
+  (`InlineEmptyState`), with no illustration or card. `variant="standalone"` is
+  one line and one action on an otherwise empty screen.
+- **Skeleton shimmer.** A fixed-period sweep implies progress a placeholder
+  cannot know, and a column of them beats like a metronome. `Skeleton` drifts
+  on coprime 9s and 13s periods and stops under `prefers-reduced-motion`.
+- **Toasts for anything actionable.** A toast that expires while the operator
+  reads a payload is a lost message. Toasts are for transient confirmations.
+- **Font files.** Four family stacks are named, none is an `@font-face`. See
+  [Installation](?path=/docs/docs-installation--docs).
+- **Authorisation inferred from presentation.** A status `family` only says
+  whether a row should stop polling. A UI that greys out *cancel* from its own
+  table breaks when the state machine changes. Propose the action; let the
+  server refuse it.

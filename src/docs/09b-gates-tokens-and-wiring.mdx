@@ -1,0 +1,27 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Gates tokens and wiring" />
+
+# Gates: tokens and wiring
+
+**`src/lib/theme-tokens.test.ts`: a token never declared.** Scans components for
+`bg-` / `text-` / `border-` tokens the stylesheet owns and fails if one isn't
+declared; Tailwind says nothing about unknown ones. It happened with
+`--color-surface-1` / `-2` (every dialog, popover and tooltip transparent for
+months) and `--state-warning-*`.
+
+**`calendar.render.test.tsx`: a valid key with a class matching nothing.**
+`calendar.test.ts` checks every `classNames` key is a real react-day-picker
+element, which is necessary, not sufficient: all keys and classes were valid and
+**none of the selection styling matched**, written against a DOM react-day-picker
+doesn't produce (`aria-selected` on the day button, not the `<td>`; invented
+`data-range-middle`). `tsc` can't see that; a render can. It still can't see
+whether a class resolves to a *visible* colour: the same hunt found
+`bg-state-neutral-bg` on the range interior, which is `transparent`.
+
+**`form-field.render.test.tsx`: a doc comment asserting something false.** Pins
+what each control emits when `FormField` wires its hint and error. `tsc` can't
+check it (`cloneElement` on an `isValidElement<P>` cast accepts any claim) and
+axe can't (an unassociated `<p>` is valid HTML), so the first version shipped
+claiming support for controls without it. One row pins a **limitation**:
+`ListboxButton` owns `aria-describedby`, so a hint can't reach a `Select`.

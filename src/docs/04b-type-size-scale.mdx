@@ -1,0 +1,25 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Type size scale" />
+
+# The size scale
+
+The library's eight steps predate the M3 roles and every component uses them,
+so they stay as aliases. Each one *is* an M3 role (size, line height,
+tracking; weight stays the component's).
+
+|Step|M3 role|Size/line|Use|
+|---|---|---|---|
+|`micro`|label-small|11/16|Densest metadata, rail labels|
+|`caption`|body-small|12/16|Captions, hints, descriptions|
+|`body`|body-medium|14/20|Default: rows, values, controls|
+|`prose`|body-large|16/24|Input text, running prose|
+|`title-sm`|title-medium|16/24|Card and panel titles|
+|`title`|title-large|22/28|Section titles|
+|`metric`|headline-medium|28/36|A headline figure|
+|`metric-lg`|display-small|36/44|The one figure a screen is about|
+
+Declaring them under Tailwind's `--text-*` keys overrides its stock scale
+app-wide, on purpose: `text-sm` and `text-xs` are not steps here, and there is
+one ladder. `body` and `prose` grew (13 to 14px, 14 to 16px): M3 has no 13px
+role, and `prose` is what M3 sets in `body-large`.

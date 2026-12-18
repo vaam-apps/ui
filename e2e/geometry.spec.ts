@@ -56,7 +56,7 @@ async function pressAndSettle(page: Page, target: Locator): Promise<number[]> {
  * class string was right while the render was wrong — `button.tsx`'s own
  * comment records `rounded-field` (12px) silently defeating
  * `.btn-circle`'s radius on a control whose class list said `btn-circle`,
- * and `src/docs/07-navigation.mdx` records the nav rail shipping a 16×32px
+ * and `src/docs/07a-navigation-on-small-screens.mdx` records the nav rail shipping a 16×32px
  * tap target under a comment claiming 40px. So nothing below reads
  * `className`.
  */

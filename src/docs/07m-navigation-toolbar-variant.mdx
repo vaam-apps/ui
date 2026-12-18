@@ -1,0 +1,21 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Navigation toolbar variant" />
+
+# Toolbar variants, and no shadow
+
+**`toolbarVariant`** picks M3's schemes. `"standard"` (default) is a `surface-2`
+bar, muted icons, current page a filled `primary` pill. `"vibrant"` is a
+`primary-container` bar with `on-primary-container` icons and the current page
+cut out in `surface-2`. Only the seed's hue is used: `secondary` and `tertiary`
+rotate toward status hues at this seed.
+
+**No shadow, as androidx.** Compose ships it at elevation `Level0`, and so does
+this: no border, blur or shadow. The standard bar's `surface-2` is also the fill
+of `Card` and `StatTile`, so over them its edge vanishes and only icons remain.
+A soft shadow was weighed and dropped for `Level0`. A screen that scrolls cards
+or tiles under the bar should use `"vibrant"`: no surface uses that fill.
+
+[**Story: standard**](?path=/story/primitives-sidenav--toolbar-colors-standard)
+and [**vibrant**](?path=/story/primitives-sidenav--toolbar-colors-vibrant), both
+at 375px over an instrument panel and scrolling cards.

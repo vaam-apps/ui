@@ -1,0 +1,17 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Accessibility known gaps, continued" />
+
+# A `FormField` hint cannot reach a `Select`
+
+Headless UI's `ListboxButton` builds `aria-describedby` from its own context and
+lets it win over the caller's. `aria-invalid` gets through. A searchable
+`Select`'s `ComboboxButton` is the same: in a `FormField` with hint and error it
+has `aria-invalid="true"` and no `aria-describedby`. `form-field.render.test.tsx`
+pins this as a **limitation**, failing the day an upgrade lifts it.
+
+## No rich tooltip content
+
+`data-tip` renders via `content: attr(...)`, so a label must be a string. That
+is the accepted cost of not adding a second behaviour library, and nothing needs
+otherwise yet.

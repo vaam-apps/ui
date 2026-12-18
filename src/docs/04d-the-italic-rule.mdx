@@ -1,0 +1,34 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/The italic rule" />
+
+# The italic rule
+
+`--font-italic` carries a *claim*, not a category: **a person wrote this.**
+On a screen of emitted facts, italic marks human prose written *to* the
+operator, as against the system reporting its state. It now covers any sentence
+a person composed for a reader, including hints and option descriptions.
+
+Widening a signal kills it, so the rule has a test:
+
+> **Could this string be a template that only fills in a value the system
+> already has** (a count, ratio, unit, id, label)?
+
+If yes, it is an emitted fact and stays `font-sans`, however small or muted. The
+role means something only because things are excluded.
+
+Set `italic` beside `font-italic`: the token names the family, not the style.
+M3 roles say how big and heavy a string is, never whether it is a fact or a
+sentence, so the voice is an orthogonal channel.
+
+## Three habits
+
+- **No Tailwind default sizes.** `text-sm` and `text-xs` are not steps. A slot
+  that needs something between two steps is a conversation about the scale.
+- **A slot with a line budget clips, never grows.** Nav labels, card titles,
+  select values, tile captions, option descriptions and toast bodies end in an
+  ellipsis; one tall card in a row reads as broken.
+- **Values a reader must *match* are never truncated.** Ids, phones and amounts
+  stay whole, because a truncated figure is wrong. That is what `Code` and
+  `IdDisplay` are for, and why `StatTile`'s value gets `break-words` and its
+  label `truncate`.

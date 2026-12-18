@@ -1,0 +1,18 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Navigation account sheet rules" />
+
+# The account sheet is a drawer
+
+**It is a drawer, so the drawer rule holds inside the block.** A `Select`,
+`DatePicker` or `RadioGroup` works. A `Dialog` (a `ConfirmDialog` behind Sign
+out) opens under the sheet's scrim, unreachable. Confirm with `InlineConfirm`.
+
+**Without an `accountSlot` nothing changes**: the phone overflow is the menu,
+named "More destinations", and the vertical rail gains no control.
+
+Stories: [phone](?path=/story/primitives-sidenav--account-sheet-on-a-phone),
+[no overflow](?path=/story/primitives-sidenav--account-sheet-with-no-overflow),
+[from the rail](?path=/story/primitives-sidenav--account-sheet-from-the-rail),
+each opening on load. `e2e/side-nav-account-sheet.spec.ts` measures placement
+and operates the contents.

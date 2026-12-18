@@ -1,0 +1,27 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Accessibility compact tap targets" />
+
+# Compact tap targets are under SC 2.5.8
+
+Nine icon-only controls keep a small glyph in both densities. At `comfortable`
+each reserves a real 48x48 target ([how](?path=/docs/docs-tap-target-reservation--docs)).
+
+At `compact` they don't, by ruling: compact is byte-for-byte what `vsms` and
+`vpay` render, and changing it changes widths in two shipped apps. So a compact
+`CopyButton` is 20x20 and `DatePicker`'s Clear is 14x14, under WCAG 2.2 SC 2.5.8's
+24x24 floor. `MaskedValue`'s reveal toggle sits 18px from `CopyButton`: two
+sub-24px targets whose 24px circles intersect, so the Spacing exception fails
+too.
+
+It is **gated**: `e2e/tap-targets.spec.ts` asserts the colliding set at compact
+is *exactly* that pair, so a tenth control fails the build. Where the criterion
+must be met now, set `--density: 1` on a subtree, as `DetailDrawerContent` does
+for a phone-width sheet.
+
+This gap was found by a browser, not jsdom: **hit-target ownership**. An early
+comfortable register gave all nine controls a correct 48px target but left the
+reveal toggle unreachable by pointer: `CopyButton`'s 48px covered 16 of its 20
+visible pixels and won hit-testing by DOM order, so clicking the eye copied the
+secret. No unit test or size assertion could see it; only
+`document.elementFromPoint` in a real browser can.

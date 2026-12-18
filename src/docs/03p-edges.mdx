@@ -1,0 +1,29 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Edges" />
+
+# Edges
+
+Three tiers, named `--edge*` because daisyUI reserves `--border` for border
+*width*; reusing it for colour would overwrite that width.
+
+- `--edge-subtle` = `surface-container-highest`, a hairline inside a surface.
+- `--edge` = `outline-variant`, M3's divider.
+- `--edge-strong` is not an M3 role. M3's `outline` sits ΔE2000 18.8 (dark) and
+  12.5 (light) from `neutral`, under the 30 every edge must clear, so the
+  generator walks it away to the first tone that does. In light it lands almost
+  on `outline-variant`.
+
+`Checkbox`, `Radio` and `Switch` outlines use `on-surface-variant` instead,
+which clears WCAG 1.4.11's 3:1.
+
+<div className="grid grid-cols-3 gap-2">
+  <S t="--edge-subtle" c="bg-edge-subtle" n="internal rules" />
+  <S t="--edge" c="bg-edge" n="default" />
+  <S t="--edge-strong" c="bg-edge-strong" n="emphasis" />
+</div>
+
+Borders are the default; only floating layers get a shadow:
+`--shadow-popover` (elevation 2, menus) and `--shadow-dialog` (3, dialogs,
+snackbars), each M3's two-layer shadow plus an `--edge` hairline, since black
+on near-black is invisible. Levels are `--md-sys-elevation-level1..3`.

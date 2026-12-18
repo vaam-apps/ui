@@ -1,0 +1,21 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Status loud costs" />
+
+# What loud costs
+
+|Case|Bar|Measured, all themes and surfaces|
+|---|---|---|
+|Quiet glyph (non-text graphic)|3:1|5.01:1 to 13.46:1|
+|Loud label (12px on composited tint)|4.5:1|4.80:1 to 10.57:1|
+
+The loud worst case is `danger` on the light theme's top container step.
+`contrast.test.ts` once measured bare surfaces only. The tint check found
+`expired` at 4.27:1 and `danger` at 4.36:1 on `--surface-3`, the row-hover
+fill, invisible to axe because no story shows a loud pill on a hovered row.
+
+A loud pill's `literal` and `detail` switch from the grey tiers to the pill's
+own hue. On the top container step `--subtle-foreground` falls to 3.33:1 and
+`--muted-foreground` to 4.40:1, while the hue foreground is held to 4.5:1 over
+its own tint everywhere (worst 4.80:1). The colour follows the background; no
+token changes for everyone.

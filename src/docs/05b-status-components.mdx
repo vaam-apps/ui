@@ -1,0 +1,35 @@
+import { Meta, Canvas } from "@storybook/addon-docs/blocks";
+import * as StatusPillStories from "../components/status/status-pill.stories";
+import * as StateChipStories from "../components/status/state-chip.stories";
+
+<Meta title="Docs/Status components" />
+
+# Three components, one table
+
+<Canvas of={StatusPillStories.EveryState} />
+
+**`StatusPill`** is the canonical form: glyph, label, attention treatment, and
+optionally the raw literal and a mono `detail` (`failed · 4xx`). It takes a
+`StatusMeta`, not a literal, so one implementation serves every machine.
+
+**Two sizes.** `md` (default) is M3's chip: 32px loud, 14px `label-large`,
+18px glyph. `sm` is the dense pill: 20px, 12px caption, 14px glyph, right for a
+table row, where a column of `md` makes loud rows taller than quiet ones.
+`StateChip` takes the same `size`, at 28px and 20px.
+
+<Canvas of={StatusPillStories.Sizes} />
+
+**`StateMark`** is the SVG underneath: silhouette x interior mark x fill,
+pure, `aria-hidden`; the pill has the words. Don't use it below 12px, where the
+mark stops resolving and a dot is more honest.
+
+**`StateChip`** is *not* a status pill. It is a state-toned chip for things
+coloured by the vocabulary that are not a state machine: a capability flag, a
+derived verdict, a qualifier. No glyph, no `attention`; its `tone` *is* the
+hue.
+
+<Canvas of={StateChipStories.EveryTone} />
+
+`tone` uses the shared `StatusHue` vocabulary. `StateChip` once kept a
+hand-copied four-tone table missing three hues, so callers reached for
+`className`: a second table, slightly behind the first.

@@ -1,0 +1,33 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Surfaces and edges" />
+
+export const S = ({ t, c, n }) => (
+  <div data-theme="dark" className="min-w-0 rounded-box bg-background p-2">
+    <div className={`h-10 rounded-sm border border-edge ${c}`} />
+    <code className="font-mono text-micro text-muted-foreground">{t}</code>
+    <div className="text-micro text-subtle-foreground">{n}</div>
+  </div>
+);
+
+# Surfaces and edges
+
+## Surfaces
+
+Five steps, M3's: the page is `surface`, then the container ladder. daisyUI
+owns three; `--surface-3` (row hover, pressed, selected, a `Dialog` panel =
+`surface-container-high`) and `--surface-4` (`surface-3` inside
+`.surface-raised`) are the two its three-tier base lacks.
+
+<div className="grid grid-cols-4 gap-2">
+  <S t="surface" c="bg-background" n="page, base-100" />
+  <S t="container-low" c="bg-surface-1" n="panels, base-200" />
+  <S t="container" c="bg-surface-2" n="cards, base-300" />
+  <S t="container-high" c="bg-surface-3" n="hover, selected" />
+</div>
+
+Dark: `#0f0c1b` `#151123` `#1b162c` `#221c35` `#28213e`. Light: `#fdf7ff`
+`#f8f1ff` `#f2eaff` `#ede4ff` `#e8deff`. Both are M3 neutrals at the seed's
+hue, not stock grey.
+
+Continued: [Edges](?path=/docs/docs-edges--docs).

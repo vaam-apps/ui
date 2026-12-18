@@ -1,0 +1,34 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Why indigo, and only primary" />
+
+# Why indigo, and only `primary`
+
+**Why not the house teal.** M3 Expressive's `primary` sits in the tone band of
+the status foregrounds, so only hue and chroma tell a control from a state. A
+teal seed's light `primary` measures CIEDE2000 **5.5** from `progress` and
+**9.4** from `success`, closer than two status hues may sit (13). Indigo's
+nearest status hue is `neutral`: 13.2 away in dark, 14.7 in light.
+`hct-neutrals.test.ts` pins both.
+
+**Only `primary` is chrome.** Expressive rotates `secondary` and `tertiary`
+into the olive band beside `success`. Where M3 uses `secondary-container` or
+`tertiary-container` for a selected row, active indicator or focus ring,
+components here use `primary-container` or `primary`. The other roles exist for
+a screen with no status on it.
+
+## The silent failure
+
+**Tailwind generates nothing for an unknown token, and says nothing.** An
+unregistered class gives a transparent surface, not an error. It happened
+twice: `bg-surface-1` and `bg-surface-2` across dozens of files, never
+registered (live `rgba(0,0,0,0)`); and `--state-warning-*` used by `StateChip`
+and `InlineBanner`, never declared. `src/lib/theme-tokens.test.ts` now fails the
+build on a third.
+
+## Docs pages carry their own theme
+
+A docs page is not a story, so the decorator stamping `data-theme` on `<html>`
+never runs. Examples wrap themselves in a `data-theme` element, which works
+because mappings sit on `[data-theme]` as well as `:root`. Use it to show two
+themes on one screen.

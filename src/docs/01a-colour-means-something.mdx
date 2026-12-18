@@ -1,0 +1,33 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Colour means something" />
+
+# Colour means something
+
+Eight hues each answer a question about a record.
+
+- Unfinished: `neutral` (nobody has it), `progress` (this system has it),
+  `parked` (somebody outside has it).
+- Over: `success`, `danger`, `expired`.
+- Wants a human: `warning` (acting will help), `uncertain` (the outcome will
+  never be learned).
+
+The README's hue and mark tables are the working reference.
+
+## Never colour alone
+
+Each state also differs in silhouette, interior mark and fill. About 8% of men
+have a colour-vision deficiency, and a monochrome screenshot pasted into a
+ticket has no colour. In a 14px glyph the mark separates the closest hues.
+
+## The corollary
+
+**If a hue means a state, a coloured surface anywhere else is a lie.** A tinted
+card or a per-state border invites a reader to infer a status nobody encoded.
+So chrome has no per-state tint.
+
+One coloured register exists: the instrument register (`InstrumentPanel`'s
+shapes, `Card glow`'s halo, `Skeleton instrument`'s drift), painted only in the
+seed's `primary-container`. It carries no meaning, has no per-state variant and
+cannot be tinted. The old `--aurora-*` ramp is deprecated and nothing renders
+it.

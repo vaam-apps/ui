@@ -1,0 +1,26 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Where colours come from" />
+
+# Where colours come from
+
+`scripts/generate-md3-colors.ts` builds the scheme (`Variant.EXPRESSIVE`, spec
+2025, contrast 0) from seed **`#4f46e5`** with `@material/material-color-utilities`
+(a devDependency; consumers get static CSS). It writes `--md-sys-color-<role>`
+for dark and light between `<md3:generated>` markers in `theme.css`.
+
+```css
+.callout {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+```
+
+Run `pnpm generate:colors` after changing the generator. Never hand-edit the
+generated regions: `hct-neutrals.test.ts` fails on one differing byte.
+
+Everything else is a hand-written **mapping** beside its reason: daisyUI keys
+(`--color-primary` is `primary`; `--color-base-100/200/300` are `surface`,
+`surface-container-low`, `surface-container`) and this library's names
+(`--surface-3`, `--edge`, the text tiers, `--ring`). Overriding a role
+re-themes everything that reads it.

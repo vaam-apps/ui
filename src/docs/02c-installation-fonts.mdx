@@ -1,0 +1,24 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Installation fonts" />
+
+# Load the faces, or accept the fallback
+
+`theme.css` names four roles as **stacks, not `@font-face` rules**:
+`--font-display` and `--font-sans` (Roboto Flex, M3's brand and plain faces),
+`--font-italic` (Roboto Flex's slant axis) and `--font-mono` (JetBrains Mono).
+No font files ship: woff2 is a packaging decision that belongs to the app.
+
+```html
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,slnt,wdth,wght@8..144,-10..0,25..151,100..1000&family=JetBrains+Mono:wght@400;500&display=swap">
+```
+
+The axes are deliberate: weight 100 to 1000 covers every M3 role and its
+emphasized step (400, 500, 700); slant -10 to 0 draws the annotation voice,
+since Roboto Flex has no italic face; width and optical size come with the
+variable font. Mono is 400/500. This Storybook loads them as a consumer; that is
+not evidence the package bundles fonts.
+
+Skipping this is not a failure. The stacks fall back through `system-ui` and
+`ui-monospace`, keeping every size and weight but not the M3 look. See
+[Typography](?path=/docs/docs-typography--docs).
