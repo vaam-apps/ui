@@ -36,7 +36,7 @@ npx skills add vaam-apps/ui   # the agent skill
           srcset="docs/brand/flow-narrow-light.svg">
   <source media="(prefers-color-scheme: dark)"
           srcset="docs/brand/flow-dark.svg">
-  <img alt="Figure 2. A wireframe of an operator console screen with eight
+  <img alt="Figure 1. A wireframe of an operator console screen with eight
        numbered parts: the side navigation, the screen header, a stale-write
        banner, stat tiles, a table with status pills, a live row, a drawer
        with a detail list, and a state timeline with a payload inspector."
