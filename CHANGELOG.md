@@ -13,6 +13,15 @@ decision the way the prose below does. The tradeoff is recorded in the
 pull request that made this change.
 -->
 
+## [0.7.1](https://github.com/vaam-apps/ui/compare/v0.7.0...v0.7.1) (2026-12-18)
+
+
+### Documentation
+
+* add datasheet cards to the README and the Storybook home ([#51](https://github.com/vaam-apps/ui/issues/51)) ([29d82bf](https://github.com/vaam-apps/ui/commit/29d82bf3c26944ad19fe1299385c5c9352a276a6))
+* cap every page at 400 tokens in the page check ([#54](https://github.com/vaam-apps/ui/issues/54)) ([fa1aee5](https://github.com/vaam-apps/ui/commit/fa1aee524c8a654dcd49bd14117ba4317c10ba4d))
+* split the vaam-ui skill and the Storybook docs into pages of 400 tokens or less ([#53](https://github.com/vaam-apps/ui/issues/53)) ([0c108f9](https://github.com/vaam-apps/ui/commit/0c108f993865ba96272c0e95073283dbe6696289))
+
 ## [0.7.0](https://github.com/vaam-apps/ui/compare/v0.6.0...v0.7.0) (2026-12-17)
 
 
