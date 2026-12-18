@@ -14,5 +14,5 @@ failures nobody saw, and every consumer found them in its own CI.
 `pnpm e2e` needs `storybook-static/` (`pnpm build-storybook`) and
 downloads Chromium on first use (`npx playwright install chromium`).
 
-CI also runs `scripts/check-page-length.mjs` and
+CI also runs `scripts/check-page-length.mjs` (400 tokens a page) and
 `scripts/context-budget.mjs --strict`.
