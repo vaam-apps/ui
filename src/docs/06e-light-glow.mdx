@@ -1,0 +1,31 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/The light-theme glow" />
+
+# The light-theme glow, and the fix that made it worse
+
+The principled move was measured and rejected; `theme.css` records it. It is why
+the light `--instrument-glow` and `--skeleton-instrument-*` lean on `primary`.
+
+The old aurora glow painted four shadows in four hues. In dark they read as
+four; **in light they collapsed into one grey-lilac smudge.** Light's
+`--state-*-fg` are dark and desaturated *because they are text colours*, and a
+glow carries no text.
+
+Mixing each stop toward white is **strictly worse**: a tint nearer a white
+ground loses the contrast that made it visible. On a light ground saturation
+against the ground is the whole budget. What works is alpha: light keeps the
+chromatic values and raises opacity.
+
+|Token|Dark|Light|
+|---|---|---|
+|Aurora glow stops (retired)|60/55/50/40%|78/72/66/58%|
+|Halo `primary-container`|18% and 40%|a ring|
+|Halo `primary` shadows|one at 36%|two: 30%, 38%|
+|Skeleton strong tiers|30/26/22/14%|72% and 56%|
+|Skeleton faint (`primary`)||22% and 14%|
+
+Light `primary-container` (#bdbaff) on a near-white page is a tint, so it needs
+`primary` for depth.
+
+Continued: [Light glow text and selectors](?path=/docs/docs-light-glow-text-and-selectors--docs).

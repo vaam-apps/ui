@@ -1,0 +1,28 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Type roles" />
+
+# The M3 roles
+
+Each role is tokens `--md-sys-typescale-<role>-font`, `-size`, `-line-height`,
+`-tracking`, `-weight` plus a utility `text-<role>` applying all four. The
+*emphasized* variant is one weight up (Regular to Medium, Medium to Bold) as
+`--md-sys-typescale-emphasized-<role>-weight`. Write the role plus a weight
+utility, which wins:
+
+```tsx
+<span className="text-label-large font-bold">Emphasized label</span>
+```
+
+|Role|Size/line|Role|Size/line|
+|---|---|---|---|
+|display-small|36/44|body-large|16/24|
+|headline-medium|28/36|body-medium|14/20|
+|headline-small|24/32|body-small|12/16|
+|title-large|22/28|label-large|14/20|
+|title-medium|16/24|label-medium|12/16|
+|title-small|14/20|label-small|11/16|
+
+Values come from androidx's `TypeScaleTokens.kt`. Its emphasized entries are
+flagged provisional upstream, so they are Google's current intent, not a frozen
+spec.

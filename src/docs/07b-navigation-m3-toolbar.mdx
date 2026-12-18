@@ -1,0 +1,20 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Navigation M3 toolbar" />
+
+# The rails are M3 Expressive's floating toolbar
+
+Both floating shapes are M3 Expressive's `HorizontalFloatingToolbar` and
+`VerticalFloatingToolbar`, transcribed from androidx's token files, not the
+design site, which publishes no fetchable numbers.
+
+|Part|Value|Source|
+|---|---|---|
+|Container, short axis|64px, fully round|`FloatingToolbarTokens.ContainerHeight`, `ContainerShape`|
+|Padding / gap|8px / 4px|`ContainerLeadingSpace`, `ContainerBetweenSpace`|
+|Edge offset|16px (plus bottom safe area)|`ContainerExternalPadding`|
+|Target / container / icon|48 / 40 / 24px|`ContentPadding`; `SmallIconButtonTokens`|
+|Current page|Filled pill, 64px on the toolbar's axis|Toolbar sample's `FilledIconButton(Modifier.width(64.dp))`|
+|Pressed|Corners pull in to `--btn-press-radius`|`SmallIconButtonTokens.PressedContainerShape`|
+
+Continued: [Navigation toolbar variant](?path=/docs/docs-navigation-toolbar-variant--docs).

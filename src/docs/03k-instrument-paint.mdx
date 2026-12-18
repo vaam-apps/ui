@@ -1,0 +1,22 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Instrument paint" />
+
+# The instrument register's paint
+
+`InstrumentPanel`, `Card glow` and `Skeleton instrument` use one hue family,
+the seed's, from `primary-container` and `primary` (where a pale role needs
+depth). Tokens, per theme:
+
+- `--instrument-container`: the fill, `surface-container`.
+- `--instrument-shape`, `--instrument-shape-quiet`: clover and cookie halo,
+  opaque mixes of `primary-container` into the container.
+- `--instrument-glow`, `--instrument-glow-reduced`: `Card glow`'s whole
+  `box-shadow` list, and its reduced-motion form.
+- `--skeleton-instrument-1` to `-4`: the drift tiers, alternating
+  `primary-container` and `primary`.
+
+Every glow and skeleton stop is `color-mix(in srgb, <role> N%, transparent)`:
+the role's own channels at an alpha, so the real-browser gate can check the
+paint is the role and not a status hue. Light values lean on `primary`, since a
+pale role is invisible on a pale ground.

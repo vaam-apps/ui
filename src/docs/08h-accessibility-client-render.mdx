@@ -1,0 +1,17 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Accessibility client render" />
+
+# It has to be a client render
+
+`renderToStaticMarkup` plus `innerHTML` gives **false failures across most of
+the library**. Headless UI wires `aria-labelledby` in an *effect*, so server
+markup shows a `<label for>` pointing at a `<span role="checkbox">`; `for`
+only associates with labelable elements, so axe flags `aria-toggle-field-name`
+about a state no user sees. After hydration in Storybook the same control has
+`aria-labelledby="headlessui-label-_r_8_"`. The harness was lying, and **a gate
+that cries wolf gets switched off.**
+
+So the harness is `createRoot` inside `act`, flushing effects like a browser.
+The host is a `<main>`, because axe's `region` rule flags content outside a
+landmark, a property of the page, not of one component.

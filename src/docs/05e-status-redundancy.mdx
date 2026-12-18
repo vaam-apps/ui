@@ -1,0 +1,25 @@
+import { Meta, Canvas } from "@storybook/addon-docs/blocks";
+import * as StatusPillStories from "../components/status/status-pill.stories";
+
+<Meta title="Docs/Status redundancy" />
+
+# Why redundancy, not just colour
+
+Colour fails for about 8% of men and completely in a monochrome ticket
+screenshot, which is how a state usually reaches a second person. So each state
+differs in silhouette, interior mark and fill as well as hue: three channels,
+none load-bearing alone.
+
+It does measurable work. The closest hues, `warning` and `uncertain`, are
+**ΔE00 14.2** apart in light (15.3 dark). `hct-neutrals.test.ts` holds every
+pair, and each against `primary`, to 13, so in a 14px glyph the *mark* still
+does much of the telling apart. The greys `neutral` and `expired` were once 8.7
+apart. Hue can't separate two greys, so the generator separates them by tone
+(16.1 dark, 16.2 light), and `expired`'s `clock` does the rest.
+
+`filled` is the same argument without colour. A terminal state is solid, with
+its mark knocked out in `--state-mark-knockout`; in-flight and unresolved are
+stroked on an empty silhouette. In a grayscale print, finished rows still look
+finished.
+
+<Canvas of={StatusPillStories.Grayscale} />

@@ -1,0 +1,36 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/The contrast gate" />
+
+# The contrast gate
+
+Read `src/lib/contrast.test.ts` before changing any colour.
+
+It parses `theme.css` itself, not a duplicated table and not the generator's
+output, resolving every `var()` chain as the cascade does for
+`<html data-theme="…">`. It asserts:
+
+- The theme **roster**, by name: exactly `dark` and `light`.
+- Each theme declares all five surfaces, eight status foregrounds and three text
+  tiers **by name**.
+- Every foreground on every surface, in every theme, at 4.5:1 (AA, normal text).
+- Every **loud** status foreground on its own `--state-*-bg` tint composited
+  onto each surface.
+
+## Why roster and names
+
+A case-count floor stayed green with the light theme deleted: dark alone made 44
+cases. The parser keeps only tokens resolving to `#rrggbb`: rewrite a tier as
+`rgb(91 99 113)`, or point its `var()` at a missing role, and it drops from the
+cases with every guard green.
+
+## Why it came first
+
+`theme-tokens.test.ts` asserts a token is *declared*, not *legible*. Every
+status foreground is a 300-level tint picked for about 11:1 on near-black. On
+white all eight measured **1.4:1 to 2.6:1**, all below AA. A light palette
+picked by eye would have shipped a vocabulary nobody could read, silently.
+
+The gate was written before the colours and outranks them. Where Material's
+recipe fails it, the generator departs: M3's light base tone is 40, but a loud `progress` label at 40 measured 4.46:1 on the top
+container step, so light status foregrounds sit at 38 (worst case 4.80:1).

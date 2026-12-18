@@ -1,171 +1,29 @@
-import { Meta, Canvas } from "@storybook/addon-docs/blocks";
-import * as InstrumentPanelStories from "../components/data/instrument-panel.stories";
+import { Meta } from "@storybook/addon-docs/blocks";
 
 <Meta title="Docs/Surfaces and registers" />
 
 # Surfaces and registers
 
-Most design systems have one answer to "how does a box read as a box":
-a border, or a shadow, picked once. This library has three, and the
-distinction between them is not decorative — it is **what the reader is
-doing on that surface**.
+The library has three ways for a box to read as a box. The choice is not
+decoration: it is **what the reader is doing on that surface**.
 
-- **Diagnostic** — tables, drawers, detail panes. You *read* these, row
-  by row, looking for the one that is wrong. A 1px hairline on a surface
-  step, and nothing else competing. This is most of the library.
-- **Floating** — popover, dropdown, dialog, tooltip, drawer, toast.
-  These overlap a ground they do not know, so they get a shadow — M3's
-  elevation (level 2 for menus and popovers, level 3 for dialogs and
-  toasts) plus an `outline-variant` hairline, because a black shadow on a
-  near-black page is invisible.
-- **Instrument** — dashboards and metrics. You *scan* these. The job is
-  to make one number findable in a glance. These get chrome no other
-  register wears: `InstrumentPanel`'s Expressive shapes, `Card glow`'s
-  halo, and `Skeleton instrument`'s drift — all three in one hue family,
-  the seed's `primary-container`.
+- **Diagnostic**: tables, drawers, detail panes. You *read* row by row for the
+  wrong one. A 1px hairline on a surface step. Most of the library.
+- **Floating**: popover, dropdown, dialog, tooltip, drawer, toast. They overlap
+  a ground they don't know, so M3 elevation (level 2 menus and popovers, 3
+  dialogs and toasts) plus an `outline-variant` hairline, since a black shadow
+  on near-black is invisible.
+- **Instrument**: dashboards and metrics. You *scan* for one number. Chrome no
+  other register wears, all in the seed's `primary-container`.
 
-`theme.css` states the default directly: borders, not shadows, for
-cards, tables and panels; only floating layers get one. The instrument
-register is a deliberate exception to that rule and not a loosening of
-it — the rule still governs every surface where it was doing work.
+`theme.css` states the default: borders for cards, tables and panels, shadows
+only for floating layers. The instrument register is an exception with a
+budget, not a loosening.
 
-This page continues on [Surface contrast fixes](?path=/docs/docs-surface-contrast-fixes--docs).
+More: [the instrument register](?path=/docs/docs-instrument-register--docs),
+[no meaning](?path=/docs/docs-instrument-chrome-no-meaning--docs),
+[implementation notes](?path=/docs/docs-instrument-implementation-notes--docs),
+[contrast fixes](?path=/docs/docs-surface-contrast-fixes--docs),
+[light glow](?path=/docs/docs-the-light-theme-glow--docs).
 
-## Choosing between them
-
-The question to ask is not "how important is this box" but "what is the
-reader's motion across it".
-
-**Reach for diagnostic** when the surface holds more than one comparable
-thing and the reader is working through them. Forty table rows, a detail
-list, a payload inspector. A hairline is the cheapest boundary that does
-not compete with the content, and forty of them in a column read as one
-grid rather than forty objects.
-
-**Reach for floating** only when the surface genuinely overlaps content
-it cannot know about. A shadow is how a layer says "I am in front", and
-a border cannot do that job for something that sits *over* rather than
-*beside*. The rule has one deliberate exception: `SideNav`'s floating
-rail, which is M3's floating toolbar and carries **no** shadow, because
-androidx ships it at elevation `Level0` and the library follows M3
-exactly there. It is permanent chrome floating unanchored over
-unknown-contrast content — the case the rule exists for — so its fill is
-doing a job a shadow would share: a standard bar is `surface-2`, the
-same fill as `Card` and `StatTile` in both themes, and over them it loses
-its edge. `toolbarVariant="vibrant"` is the answer for a screen where that
-happens.
-
-**Reach for instrument** when the surface is a single readable
-instrument — a row of metrics, a chart, a headline figure and its
-denominator — and repetition is currently doing the grouping. The
-component that named this register exists because `StatTile`'s own doc
-had already described it: *"tiles appear in rows of three to six, and six
-shadowed boxes is visual noise where six outlined ones read as one
-instrument panel."* That sentence names a surface the library did not
-have. Tiles were getting the effect by repetition — six identical
-outlines the eye groups — which works right up until something else on
-the screen is also outlined.
-
-<Canvas of={InstrumentPanelStories.AsADashboard} />
-
-`InstrumentPanel` is an M3 Expressive container: `surface-container`, the
-extra-large (28px) corner, 24px of padding, and **no border** and no
-shadow. The hairline is what makes a `Card` an outlined card and the
-diagnostic register's mark — a panel with one would be a big card — and a
-shadow would say it floats. What tells it apart instead is the corner, a
-4-leaf clover over a quieter 9-sided cookie (two of M3 Expressive's shapes)
-tucked into its top-right corner, and what happens to the tiles inside: a
-`StatTile` in a panel drops its hairline for a filled
-`surface-container-highest` with a 20px corner, and an `emphasized` one
-grows its figure to display-small, the Expressive hero size.
-
-`Card glow` is the same register at card scale, and it is the same
-discipline: a glow on every card is a glow on none.
-
-<Canvas of={InstrumentPanelStories.GlowAndPlainTogether} />
-
-And `Skeleton instrument` is the register's placeholder. The three are
-drawn from the same two roles — `primary-container`, with `primary` where
-a pale role needs depth — so a panel, a glowing card and the figures still
-loading inside them read as one kind of surface:
-
-<Canvas of={InstrumentPanelStories.OneRegisterOneHue} />
-
-## The chrome carries no meaning
-
-This is the load-bearing constraint of the whole register, and without it
-the register could not exist here at all.
-
-The library's premise is that **colour means status**. A coloured surface
-in such a system is a contradiction waiting to be read as one — unless
-the colour is provably incapable of carrying a state. So:
-
-- `InstrumentPanel`'s shapes are the seed's own `primary-container`,
-  mixed into the container — the one hue family this system reserves for
-  chrome. Not `secondary` or `tertiary`: Expressive rotates those toward
-  the status greens at this seed. And a clover, not a small whole cookie,
-  because a scalloped disc beside a figure reads as a "verified" seal.
-- `Card glow`'s halo (`--instrument-glow`) and `Skeleton instrument`'s
-  drift (`--skeleton-instrument-*`) are mixed from the same family, so
-  the register has one palette rather than one per component.
-- There is **no per-state variant** and **no way for a caller to tint
-  it**. `InstrumentPanel` takes a title, a caption and children. Nothing
-  else.
-- Nothing infers a state from a shape or a glow, and no caller can
-  express one through either.
-
-The hue vocabulary stays entirely with `StatusHue`. That is the only
-reason a coloured surface is safe here, and it is why none of these
-paints takes a colour from a caller.
-
-## The aurora ramp, deprecated
-
-`Card glow` and `Skeleton instrument` used to paint with the `--aurora-*`
-ramp — four stops bound by `color-mix` to the status hues, an exception
-to "colour means status" that every comment about it had to argue for.
-The panel moved off it first (its mesh became the Expressive shapes);
-the glow and the skeleton followed, so the register no longer has two
-colour schemes. `--aurora-*`, `--skeleton-aurora-*`, `.aurora-glow` and
-`.aurora-mesh` are still in `theme.css`, unchanged, for a consumer who
-applied them by hand; nothing in the package renders them, and they go
-in the next major.
-
-The history is kept because it is the reasoning the light-theme values
-below still follow. The ramp was once less honest than its comment. The first version
-declared it "named rather than borrowed" while all four values were in
-fact the status palette copy-pasted as literals, with nothing binding
-them and the two themes borrowing inconsistently. They are `color-mix`
-derived now and the comment says what is true. The arc was also too
-narrow to read as several hues — `--aurora-3` sat on `--ring`, between
-the cyan and the violet it was meant to separate, so the mesh read as one
-hue with a gradient. It is a mix toward `--state-danger-fg` now, a rose
-between `parked`'s fuchsia and `danger`, with the stop alphas raised
-(dark 30/26/22/14, light 20/17/15/10, from 22/18/16/10 and 14/12/11/7).
-It was kept off the seed's `primary` on the argument that the primary hue
-is the interactive one and a glow is not a control. That argument lost to
-a simpler one: two colour schemes in one register read as two registers,
-and the primary family is the only hue this system can paint chrome in
-without arguing for an exception.
-
-## Two implementation notes that look like bugs
-
-**The glow is stacked `box-shadow`s, not a blurred pseudo-element.** The
-pseudo-element version is the obvious one and it does not survive contact
-with a real page: it needs `z-index: -1` to sit behind the card's own
-opaque background, and a negative-z-index element paints in the *root*
-stacking context's negative layer, which is below in-flow block
-backgrounds. Any page whose `body` has a background colour paints
-straight over it — this library's own Storybook does exactly that, and so
-does essentially every consuming application. Every computed style
-correct, every value present, and no glow on screen. `box-shadow` paints
-outside the border box in the element's own painting order, where no
-ancestor background can get in front of it.
-
-**Neither register uses `filter: blur()`.** The skeleton bans it on a
-cost argument that `theme.css` records — a blurred layer is cheap once
-and ruinous at two hundred table cells, where it would promote every cell
-to its own composited layer — and the argument was expected to invert for
-a dashboard's six cards. It never got the chance to: the shipped glow is
-`box-shadow`, for the stacking-context reason above, and that costs no
-filter, no extra layer and no stacking assumptions. Nothing in the
-stylesheet declares a blur today.
+Continued: [Choosing a register](?path=/docs/docs-choosing-a-register--docs).

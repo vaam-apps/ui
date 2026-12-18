@@ -1,0 +1,25 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { FormField } from "../components/primitives/form-field";
+import { Input } from "../components/primitives/input";
+
+<Meta title="Docs/Italic examples" />
+
+# Italic: worked examples
+
+## These take italic
+
+<div data-theme="dark" className="max-w-sm rounded-box bg-background p-4">
+  <FormField label="Reference" htmlFor="docs-type-ref" hint="Three to eleven characters.">
+    <Input id="docs-type-ref" placeholder="cs_4f9ac21b" />
+  </FormField>
+</div>
+
+- **`FormField` hint**, "Three to eleven characters.": no value behind it for a
+  template to fill. A person decided the constraint and explained it.
+- **`RadioGroupOption` description**, "Match the OS setting."
+- **`ChipOption` description**, "Needs a reason."
+- **`StateTimeline` annotation**, "sent, but no receipt ever arrived; it will
+  not be resubmitted." The case the role was invented for: a person qualifying
+  one record among emitted-fact rows.
+
+Continued: [Italic declines](?path=/docs/docs-italic-declines--docs).

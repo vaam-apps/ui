@@ -1,0 +1,36 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Installation theme init script" />
+
+# The theme init script
+
+Needed only if operators choose a theme. A dark-only app with a hard-coded
+`data-theme="dark"` can skip it.
+
+`ThemeSwitcher` and `useTheme` persist to `localStorage`, but no React component
+can apply it before first paint. The server emits no `data-theme`, so a visitor
+who chose light sees a dark flash on every full load until hydration. Fix it with
+a synchronous script in `<head>`, before any stylesheet painting a surface.
+`themeInitScript` is that script, exported to inline verbatim:
+
+```tsx
+import { themeInitScript } from "@vaam-apps/ui";
+
+// app/layout.tsx (Next.js)
+<html lang="en" suppressHydrationWarning>
+  <head>
+    <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+  </head>
+  <body>{children}</body>
+</html>
+```
+
+**`suppressHydrationWarning` on `<html>` is required.** The script changes
+`data-theme` before React runs, so hydration never matches the server markup and
+every load logs a mismatch for an attribute React didn't set. The prop covers
+only that element's own attributes and text, not its children.
+
+The script never throws: private windows and blocked storage leave the attribute
+unset, falling through to `theme.css`'s default theme.
+
+[Why it is one literal string](?path=/docs/docs-installation-one-literal--docs).

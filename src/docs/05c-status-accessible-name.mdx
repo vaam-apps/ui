@@ -1,0 +1,31 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Status accessible name" />
+
+# The accessible name is content, not an attribute
+
+This bug passes every automated check.
+
+`StatusPill` once rendered `role="img"` with a synthetic `aria-label` from
+`literal` and `meta.label`. The `img` role makes the subtree one opaque node,
+so `detail` ("4xx", the whole reason a reader looks at a failed pill) and
+`showLiteral`'s mono text rendered but were announced to **nobody**. For an
+`interactive` pill, `aria-label` on a focusable element overrides content
+naming outright.
+
+The fix drops the role and the label. The name comes from content: `StateMark`
+is `aria-hidden`, label, literal and detail are read in render order, and an
+`sr-only` span carries `literal` when it isn't visible. Folding everything into
+`aria-label` can't work: `detail` is a `ReactNode`, and arbitrary children
+can't be serialised into an attribute.
+
+## Why the test asserts the mechanism
+
+**axe reports zero violations on the broken and the fixed version.** The
+element has a role, the role has a name, the name is non-empty. "The name omits
+a fact the sighted reader sees" is not a rule axe can have.
+
+So `src/lib/a11y.test.tsx` covers the path twice: as an axe fixture, and as a
+contract asserting the *mechanism*: no flattening role, no synthetic label,
+both texts reachable as content. It is mutation-checked: restoring `role="img"`
+and the label fails exactly the first two cases and **nothing else**.

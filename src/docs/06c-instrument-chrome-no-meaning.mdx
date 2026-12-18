@@ -1,0 +1,27 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Instrument chrome carries no meaning" />
+
+# The chrome carries no meaning
+
+This constraint makes the register possible. **Colour means status**, so a
+coloured surface reads as a state unless it provably cannot carry one.
+
+- `InstrumentPanel`'s shapes are the seed's `primary-container` mixed into the
+  container, the one hue family reserved for chrome. Not `secondary` or
+  `tertiary`: Expressive rotates those toward the status greens at this seed.
+  A clover, not a small whole cookie, because a scalloped disc beside a figure
+  reads as a "verified" seal.
+- `Card glow` (`--instrument-glow`) and `Skeleton instrument`
+  (`--skeleton-instrument-*`) mix from the same family: one palette.
+- **No per-state variant, and no way for a caller to tint it.**
+  `InstrumentPanel` takes a title, a caption and children.
+- Nothing infers a state from a shape or glow, and no caller can express one.
+
+The hue vocabulary stays with `StatusHue`. That alone makes a coloured surface
+safe here.
+
+The `--aurora-*` ramp was dropped from this register because two colour schemes
+read as two registers, and the primary family is the only hue chrome can wear
+without an argued exception. The tokens remain, deprecated: see
+[Themes and contrast](?path=/docs/docs-themes-and-contrast--docs).

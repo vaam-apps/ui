@@ -1,0 +1,41 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ThemeSwitcher } from "../components/primitives/theme-switcher";
+
+<Meta title="Docs/Switching themes" />
+
+# Switching themes
+
+```tsx
+import { ThemeSwitcher, useTheme, THEME_STORAGE_KEY } from "@vaam-apps/ui";
+```
+
+<ThemeSwitcher persist={false} />
+
+That control is live. It writes `data-theme` on this iframe's `<html>`, and
+`persist={false}` writes nothing to storage.
+
+**Three states, not two.** `dark` is `prefersdark`, so "follow my OS" is a
+real option. A light/dark toggle can express only an explicit choice, and
+wherever it starts is a decision the operator never made.
+
+`useTheme()` is the headless half (settings row, command-menu action,
+shortcut):
+
+```tsx
+const { preference, resolvedTheme, setPreference } = useTheme();
+```
+
+`preference` is `"system" | "light" | "dark"`, what was asked. `resolvedTheme`
+is what is painted. Use the first to check a control, the second for "currently
+dark" copy. `setThemePreference` is the same outside React.
+
+The preference persists under `THEME_STORAGE_KEY` (`"vaam-ui:theme"`). Reads
+and writes are wrapped in `try`/`catch`, since Safari private windows and some
+webviews block storage. Lost persistence is fine; a throwing click handler is
+not.
+
+Mount a switcher in a story with `persist={false}`, or it writes into
+Storybook's `localStorage` and overrides the toolbar on a later load.
+
+First-paint flash and its inline script:
+[Installation](?path=/docs/docs-installation-theme-init-script--docs).

@@ -1,0 +1,20 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Changing a colour" />
+
+# Changing a colour
+
+1. A generated colour (`--md-sys-color-*`, `--md-custom-color-*`, `--state-*`,
+   `--subtle-foreground`, `--edge-strong`) changes in
+   `scripts/generate-md3-colors.ts` (seed, status source, tone), then run
+   `pnpm generate:colors`. A mapping (`--surface-3`, `--edge`, daisyUI keys)
+   changes in `theme.css`.
+2. Run `pnpm test`:
+   - `contrast.test.ts` reports the ratio and the failing surface.
+   - `hct-neutrals.test.ts` reports a hue pair, or `primary` and a hue, under
+     ΔE2000 13, and any CSS drift from the generator.
+   - `theme-tokens.test.ts` reports a component using something you removed.
+3. A new hue or tier lands in **both** themes through the generator. The roster
+   checks fail a half-finished change.
+4. Never relax a gate. Move the tone, or harmonize a hue less; the generator's
+   comments record each time that was the answer.

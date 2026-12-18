@@ -1,0 +1,20 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Status tooltip gap" />
+
+# The gap this system does not close
+
+`meta.tooltip`, the full sentence saying what a state means, is carried only by
+a native `title`. That is hover-only and reaches neither keyboard nor touch
+users. It is deliberate: `aria-describedby` is announced automatically, so a
+sentence per state on the most-rendered component would make a screen reader
+read a paragraph per table row.
+
+That is acceptable because **the state is never solely in the tooltip.** Glyph,
+hue, label and `detail` carry what happened through independent channels. The
+tooltip adds the explanation, and losing an explanation is a smaller failure
+than losing the fact.
+
+It is still a gap. The real fix is an on-demand disclosure that keyboard and
+touch users can reach: this package's `Popover`, opened on focus as well as
+hover. That is follow-up work, not something to bolt onto every row.

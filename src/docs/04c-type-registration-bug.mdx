@@ -1,0 +1,36 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { REGISTERED_FONT_SIZES } from "../lib/cn";
+
+<Meta title="Docs/Type registration bug" />
+
+# The bug the scale is registered for
+
+`cn()` is `clsx` plus `tailwind-merge`, and it registers these steps (the
+library's eight and M3's fifteen) under `tailwind-merge`'s `text` theme key.
+That fixes a live, silent bug.
+
+Stock `tailwind-merge` knows only Tailwind's default theme. It had never heard
+of `text-caption`, so it classified it by fallback as a **colour** and let it
+conflict with the real colour beside it:
+
+```text
+twMerge("text-caption text-state-danger-fg")  // "text-state-danger-fg"
+twMerge("text-body text-foreground")          // "text-foreground"
+twMerge("text-title-sm text-foreground")      // "text-foreground"
+```
+
+Those are `FieldError`, `DetailList` and `CardHeader`, verbatim. Each rendered
+at the browser default size: right at the call site, deleted on the way out. 2.6.0 drops the same classes, so
+`src/lib/cn.test.ts` holds regression guards with those strings, plus checks
+that two sizes still collapse and two colours still collapse.
+
+`REGISTERED_FONT_SIZES` is exported for `theme-tokens.test.ts`, which checks
+it against `theme.css` by parsing the stylesheet. Registered now:
+
+<p data-theme="dark" className="rounded-box bg-background p-3 font-mono text-caption text-foreground">
+  {REGISTERED_FONT_SIZES.join(" · ")}
+</p>
+
+**Adding a step to `theme.css` means adding it to `FONT_SIZES` in
+`src/lib/cn.ts` in the same change.** Otherwise a class parses, looks right and
+does nothing.

@@ -1,0 +1,31 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Tap target reservation" />
+
+# `.tap-target`: reserving 48dp
+
+Nine icon-only controls keep small glyphs in both densities: `Checkbox`,
+`Switch`, `CopyButton`, `MaskedValue`'s reveal toggle, the `Dialog`, `Drawer`
+and `Toast` close buttons, `DatePicker`'s Clear and `Calendar`'s prev/next.
+At comfortable their *targets* grow, by **reserving layout space**, not by
+painting an invisible region over a neighbour.
+
+This is M3's own mechanism: `Modifier.minimumInteractiveComponentSize()`
+"reserves at least 48.dp ... It only affects layout". Without it, a component
+near an edge or neighbour has no room for an accessible target (source:
+`InteractiveComponentSize.kt` in `androidx-main`).
+
+`.tap-target` does two things:
+
+- It grows the control's **margin** box to 48px at density 1, so the row's
+  pitch grows. Two 20px controls end up 48px apart centre to centre, not 18px.
+- It covers the reservation with an invisible `::before`. CSS has no input-layer
+  expansion, and reserved margin is not hit-testable, but a pseudo-element
+  counts as its host.
+
+The visible box and the painted state layer never change, because the
+reservation is margin. A row holding one gets wider at comfortable, which is
+the feature: `MaskedValue`'s reveal and `CopyButton` pair is 30px wide at
+compact and 102px at comfortable. Overlapping targets are not targets.
+
+Continued: [Tap target compact limits](?path=/docs/docs-tap-target-compact-limits--docs).

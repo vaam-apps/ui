@@ -1,0 +1,36 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Installation stylesheet traps" />
+
+# The three stylesheet traps
+
+## `themes: false` is not tidiness
+
+The package registers its themes under daisyUI's **own** names, `dark` and
+`light`. daisyUI's built-ins emit at higher specificity than a custom theme:
+
+```css
+/* built-in: (0,3,1) */
+:is(:root:has(input.theme-controller[value=dark]:checked),[data-theme=dark]) { … }
+/* custom theme block: (0,1,0) */
+:where(:root),[data-theme=dark] { … }
+```
+
+The built-in wins on every token both declare (`base-100`, `base-200`,
+`base-300`, `base-content`) regardless of import order. Page background, cards
+and body text silently come out stock daisyUI. Found by measuring a render:
+`--color-base-100` resolved to `oklch(25.33% .016 252.42)`, not the theme's.
+
+## The theme import must follow the plugin
+
+`theme.css` holds `@plugin "daisyui/theme"` blocks, which need an already-loaded
+plugin. That puts an `@import` after a non-import rule, which linters flag.
+Tailwind's handling is preprocessing, not spec CSS, so the rule doesn't apply.
+`.storybook/preview.css` hits the same case with the same lint suppression: a
+working example.
+
+## `@source` is the step people skip
+
+Tailwind v4 generates only utilities it sees used, and doesn't look in
+`node_modules`. Without the line **every component renders with no styling**: no
+error, no warning. Adjust the relative path to reach your `node_modules`.

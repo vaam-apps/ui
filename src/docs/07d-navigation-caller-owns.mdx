@@ -1,0 +1,25 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Navigation caller owns" />
+
+# What the caller still owns
+
+**The content column's padding.** A `fixed` rail can't reserve space, so the
+caller adds the inset, and it changes with the band: below 640px the rail is at
+the bottom, and a left gutter reserves space for nothing. The stories use
+`pb-24 sm:pb-6 sm:pl-24 xl:pl-6`. The bottom toolbar ends 80px above the edge
+(64 tall, 16 off) and the vertical one 80px from the left (16 in, 64 wide), so
+96px leaves a 16px gutter either way.
+
+The old 52px pill ended at 64px and `sm:pl-20` fit it. The M3 toolbar ends at
+exactly 80px, so `sm:pl-20` now touches the content. Use `sm:pl-24`.
+
+**The current path.** A plain string, resolved by your router.
+
+**The account block's markup.** Rendered as-is through `accountSlot`, so the
+component holds no auth knowledge. Pass it at every width. *Where* it appears is
+the component's job, so never build floating account chrome. It can mount twice
+while a sheet is open (the sidebar's copy stays under `display: none`), so give
+it no hard-coded `id`.
+
+**The collapse preference**, if the app offers one.

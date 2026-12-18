@@ -1,0 +1,19 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Navigation overflow menu" />
+
+# The overflow menu's rows are anchors
+
+Everything past the fourth slot, plus **all** footer items (administrivia loses
+a slot to any destination), goes behind one menu control. A scrolling icon strip
+with no affordance is where destinations go unfound, and a source of unwanted
+horizontal scroll. A menu puts the rest *visibly* behind one control.
+
+Use **`DropdownMenuLinkItem`, not `DropdownMenuItem`**. The latter renders a
+`<button>`, the former an `<a href>`. A destination behind a menu must keep
+middle-click, cmd-click and "copy link address".
+
+If the current page is hidden, the menu button becomes the current page's filled
+pill; otherwise nothing shows as current, which reads as a bug.
+
+[**Story: Floating rail overflow**](?path=/story/primitives-sidenav--floating-rail-overflow).

@@ -1,0 +1,24 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Tap target gotchas" />
+
+# Tap target gotchas
+
+**The host needs its own `position`.** The cover is `position: absolute`.
+Neither class sets `position` on the host, because an unlayered `relative`
+would outrank a layered `absolute` utility and break call sites already
+anchored. Put `relative` in an in-flow host's class string. Without it the
+cover anchors to the nearest positioned ancestor (a card, a drawer, the page):
+a 48px region in the wrong place.
+
+**`--tap-size` is the border box, and a wrong value is silent.** The
+reservation is `(48px - size) / 2` per side, so a wrong number is off 48 with
+no message. `e2e/geometry.spec.ts`'s D11 block asserts every call site lands on
+48, floor and ceiling.
+
+**`margin` has one writer.** `.tap-target` sets it, so put the resting value in
+`--tap-rest`, not a `-m-1` beside it. The rule is in `@layer components`, so
+your own `m-*` utility wins, and `m-0` opts that control out entirely. That
+layer is the whole escape hatch. Removing the wrapper once left every test
+green while `m-0` stopped winning, so `e2e/tap-targets.spec.ts` asserts the
+precedence against a real utility.

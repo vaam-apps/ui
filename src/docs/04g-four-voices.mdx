@@ -1,0 +1,27 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/The four voices" />
+
+# The four voices
+
+<div data-theme="dark" className="grid gap-3 rounded-box bg-background p-4 text-foreground sm:grid-cols-2">
+  <p className="font-display text-headline-small">Settlement exceptions</p>
+  <p className="font-sans text-body">Labels, controls, cells</p>
+  <p className="font-italic text-prose italic">Sent, but no receipt arrived.</p>
+  <p className="font-mono text-body">cs_4f9ac21b · 0 O · 318,420.00</p>
+</div>
+
+|Token|Face|Carries|
+|---|---|---|
+|`--font-display`|Roboto Flex|M3 *brand* face: screen, card and dialog titles|
+|`--font-sans`|Roboto Flex|M3 *plain* face: everything else. Roles separate the voices|
+|`--font-italic`|Roboto Flex|Slant axis: a person wrote this|
+|`--font-mono`|JetBrains Mono|Data, always|
+
+`--font-mono` is the one-family exception: operators tell `0` from `O` in a
+`cs_cuid()` at 12px by the slash. `.font-mono` also sets
+`font-variant-numeric: tabular-nums slashed-zero`.
+
+These are **stacks, not `@font-face` rules**; without Roboto Flex they fall
+back to `system-ui` ([Installation](?path=/docs/docs-installation-fonts--docs)).
+No global letter-spacing: each `--text-*` utility carries its role's.

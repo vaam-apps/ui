@@ -1,0 +1,29 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/One state machine's presentation" />
+
+# One state machine's presentation
+
+`defineStatusSystem` maps every state of a machine to nine fields. The library
+owns the vocabulary and rendering. **The table belongs to the application**:
+what a state *means* is domain knowledge.
+
+```tsx
+import { createStatusPill, defineStatusSystem } from "@vaam-apps/ui";
+
+export const ORDER_STATUS = defineStatusSystem({
+  authorising: {
+    family: "in-flight", silhouette: "circle", mark: "ring",
+    hue: "parked", filled: false, attention: "quiet",
+    label: "Authorising",
+    tooltip: "Sent to the payer's bank. Waiting for them to approve it.",
+  },
+});
+
+export const OrderStatusPill = createStatusPill(ORDER_STATUS);
+```
+
+`defineStatusSystem` is the identity function at runtime; it only infers `S`
+from the keys, so you don't repeat them in an annotation. `createStatusPill`
+binds the table to a pill whose `state` accepts exactly those literals: a job
+state on an order pill is a compile error, not an `undefined` at render.

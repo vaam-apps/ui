@@ -1,0 +1,25 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Installation data-theme" />
+
+# Set `data-theme`
+
+`dark` carries `default: true` and `prefersdark`, so `<html data-theme="dark">`
+or no attribute picks it. Light emits only `[data-theme="light"]`, with no
+`:root` rule and no `prefers-color-scheme` query, so a dark-only app is
+unaffected.
+
+```html
+<html data-theme="dark">
+```
+
+**Upgrade caveat.** If `<html>` carries `data-theme="light"` from daisyUI
+boilerplate, it once matched nothing and now matches. Set `data-theme="dark"`
+explicitly.
+
+**With no attribute the page is fully dark.** It once wasn't: daisyUI's
+`--color-base-*` resolved through `default: true`, but every custom property here
+lived under `[data-theme="dark"]` alone, so `--surface-3` was empty. The dark
+block now names `:root` too, and the M3 mappings sit on `:root` and every
+`[data-theme]`, so a nested `data-theme="light"` subtree re-resolves them.
+Setting it explicitly is still clearer.

@@ -1,0 +1,20 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/What is deliberately not here" />
+
+# What is deliberately not here
+
+Each refusal has a written reason in the source. Reopen one by arguing with
+the reason.
+
+- **Rich tooltips.** `Tooltip` is daisyUI's CSS `.tooltip` / `data-tip`: no JS,
+  no portal, plain-string labels only. Headless UI has no tooltip, and a second
+  behaviour library was the trade declined. A native `title` backs it up where
+  a scrolling ancestor clips the bubble.
+- **Per-state chrome tint.** See [Colour](?path=/docs/docs-colour-means-something--docs).
+- **Success or warning buttons.** Those hues belong to status; once a green
+  button exists, green has two meanings. Buttons are primary, secondary, ghost,
+  elevated or destructive.
+- **An `info` hue.** Indigo `primary` and `--ring` mean selection and focus.
+  `theme.css` pins daisyUI's `--color-info` to neutral grey. Use `progress` or
+  `parked` instead.

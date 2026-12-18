@@ -1,0 +1,38 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { HUE_CLASSES, isQuietHue } from "../components/status/status-tokens";
+
+<Meta title="Docs/State hues" />
+
+# State hues
+
+Eight hues (meanings in the README's hue table), each with a foreground, fill
+and border; `HUE_CLASSES` maps a hue to the three class names.
+
+Each is an M3 **custom colour**: a hue harmonized toward the seed
+(`Blend.harmonize`, max 15 degrees), read off its own tonal palette, with four
+roles: `--md-custom-color-<hue>`, `-on-<hue>`, `-<hue>-container`,
+`-on-<hue>-container`. The foreground is the base.
+
+Three depart from the recipe, each measured:
+
+- `neutral` is the scheme's neutral palette.
+- `parked` is fuchsia and not harmonized, because violet is the seed's hue.
+- `expired` is separated from `neutral` by tone, since hue cannot separate two
+  greys.
+
+No two hues sit under ΔE2000 13 apart, in either theme.
+
+<div data-theme="dark" className="flex flex-wrap gap-2 rounded-box bg-background p-3">
+  {Object.keys(HUE_CLASSES).map((h) => (
+    <span key={h} className={`rounded-field border px-2 py-0.5 text-caption ${HUE_CLASSES[h].fg} ${HUE_CLASSES[h].bg} ${HUE_CLASSES[h].border}`}>
+      {h}{isQuietHue(h) ? " (quiet)" : ""}
+    </span>
+  ))}
+</div>
+
+## Two are quiet
+
+`neutral` and `success` declare `transparent` fill and border, so a screen of
+mostly successes is glyphs and words, not green boxes. `isQuietHue` is the one
+place this is written down. A *box* for a quiet hue uses `border-edge` / `bg-surface-2` and keeps only the
+foreground; quiet tokens as chrome gave an invisible box four times.

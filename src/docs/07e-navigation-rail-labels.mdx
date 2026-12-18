@@ -1,0 +1,32 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Navigation rail labels" />
+
+# Rail labels are a native `title`
+
+Rail rows are icon-only. The accessible name comes from an `sr-only` span; the
+visual hover label is a native `title` on an `aria-hidden` wrapper, so it isn't
+announced twice.
+
+This is a correction, measured on a real render at 1100px. daisyUI's `.tooltip`
+draws its bubble as an absolutely positioned pseudo-element at `left: 100%`,
+and the `<nav>` is a scroll container:
+
+```text
+nav.clientWidth   40      // the rail, content-sized
+nav.scrollWidth   212     // 172px of it unreachable
+::before left     32px
+::before width    82.6px  // 32 to 115px: entirely outside the clip box
+```
+
+The bubble was clipped on every hover, yet still counted toward the scrollable
+area: that was the stray horizontal scrollbar. One cause, two symptoms.
+
+CSS alone can't escape a scroll container; you need a portal, scripted
+`position: fixed` (as `Select`'s dropdown) or anchor positioning. A native
+`title` is painted by the browser outside the page, so nothing clips it, at no
+CSS or JS cost. That keeps the vertical rail usable once it scrolls past
+`max-h-[80vh]`.
+
+Labelled rows get no `title`: the label is on screen, and repeating it on every
+row is noise.

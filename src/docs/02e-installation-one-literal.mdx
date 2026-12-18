@@ -1,0 +1,22 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Installation one literal" />
+
+# Why the init script is one literal string
+
+It looks like it should be built from the module's constants
+(`THEME_STORAGE_KEY`, the attribute, the media query), and it was, interpolated
+through `JSON.stringify`.
+
+CodeQL flagged all three interpolations as code construction from a non-literal
+value, rightly. The string goes to `dangerouslySetInnerHTML` and executes, so
+each interpolation is a script-injection sink. Nothing was exploitable (all three
+were constants), but *let a consumer namespace the storage key* is an obvious
+request, and the day `THEME_STORAGE_KEY` becomes a parameter, the template writes
+caller input into executable code. Removing the sink is cheaper than remembering
+not to create it.
+
+The lockstep guarantee got stronger: `theme-switcher.init.test.ts` asserts the
+literal contains each constant's exact JSON form, so a renamed key fails the
+build rather than shipping a script that reads the wrong one. A test where
+there was a comment.

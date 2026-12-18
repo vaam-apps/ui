@@ -1,0 +1,39 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Shape and scrim" />
+
+# Shape and scrim
+
+`--scrim` is the wash behind a dialog or drawer: M3's `scrim` (black) at 32%,
+in both themes.
+
+Shape is M3 Expressive's corner scale, theme-invariant, as
+`--md-sys-shape-corner-*`.
+
+|Step|px|Tailwind|
+|---|---|---|
+|extra-small|4|`rounded-xs`|
+|small|8|`rounded-sm`|
+|medium|12|`rounded-md`|
+|large|16|`rounded-lg`|
+|large-increased|20||
+|extra-large|28|`rounded-2xl`|
+|extra-large-increased|32||
+|extra-extra-large|48||
+|full||`rounded-full`|
+
+daisyUI's tiers map on:
+`rounded-selector` is `small` (chip), `rounded-field` is `extra-small` (text
+field), `rounded-box` is `medium` (card). Buttons and nav indicators are
+`full`, dialogs and sheets `extra-large` (`rounded-sheet`), menus `large`.
+**Tables stay square**: pill radius on rows and cells looks bubbly, and M3
+agrees.
+
+**Checkbox is `rounded-xs`.** A radius over half the box clamps to a circle.
+8px is half of a 16px box, so `small` once made a checkbox that looked like a
+radio.
+
+**Press morph.** Buttons are round at rest and square off while held:
+`--btn-press-radius` is M3's `PressedContainerShape` (`small` on `sm`; `small`
+to `medium` on `md`, compact to comfortable). The circular icon button keeps a
+tenth of its box, off-spec: M3's 8px is a quarter of 32px and read as a square.

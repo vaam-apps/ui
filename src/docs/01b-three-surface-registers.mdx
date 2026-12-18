@@ -1,0 +1,26 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Three surface registers" />
+
+# Three surface registers
+
+Registers follow what the reader is *doing*, not what the component is called.
+
+|Register|Reader's job|Look|
+|---|---|---|
+|Diagnostic|read|1px edge on a surface step; most of it|
+|Floating|(overlap)|shadow: popover, dialog, drawer, toast|
+|Instrument|scan|tonal fill, 28px corner, no border|
+
+- Two shadows exist, `--shadow-popover` and `--shadow-dialog`. The light theme
+  redefines both, because a near-black shadow on a light ground reads as dirt.
+- The instrument panel has two M3 Expressive shapes in its corner. A hairline
+  would make it a big card.
+
+The third register is an exception with a budget. A glow on every card is a
+glow on none, so borders stay the default. The shapes are opaque tones of
+`primary-container`, measured by the contrast gate, and the panel steps its
+caption from `subtle` to `muted`: a shaped ground breaks the assumption every
+contrast check rests on. See
+[Theming and tokens](?path=/docs/docs-theming-and-tokens--docs) and
+[Surfaces and registers](?path=/docs/docs-surfaces-and-registers--docs).

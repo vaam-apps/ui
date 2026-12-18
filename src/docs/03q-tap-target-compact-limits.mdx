@@ -1,0 +1,12 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Tap target compact limits" />
+
+# Compact limits
+
+At density 0 every term is zero, so compact stays byte-identical to what `vsms`
+and `vpay` render. A compact `CopyButton` is 20x20 and `DatePicker`'s Clear is
+14x14, under WCAG 2.2 SC 2.5.8's 24x24 floor. `MaskedValue`'s pair fails the
+Spacing exception too. `e2e/tap-targets.spec.ts` asserts the collision set is
+exactly that pair, and [Accessibility](?path=/docs/docs-accessibility-known-gaps--docs)
+records it. Fixing it changes what compact renders: a product decision.

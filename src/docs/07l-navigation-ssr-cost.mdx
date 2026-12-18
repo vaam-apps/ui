@@ -1,0 +1,23 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Navigation SSR cost" />
+
+# The SSR cost
+
+`createPortal` needs a DOM node, and `document` is absent on the server. So
+`FloatingRailPortal` renders `null` until an effect confirms the client mounted
+it (`useState` plus `useEffect`: the question is not the breakpoint, which CSS
+answers, but whether `document.body` exists).
+
+In the default `"floating"` mode there is **no small-screen navigation** in the
+server HTML, nor for a client that hasn't hydrated or failed to load JS. The
+sidebar and the off-canvas tree render with no JS. Verify: `curl` a page and grep
+the raw HTML for a nav label.
+
+This is narrower than the gap an earlier revision had: a `useMediaQuery` hook
+plus `next/dynamic({ ssr: false })` kept the sidebar out of server HTML and
+painted an empty slab on every load. The remaining gap is one band, one mode,
+bounded by hydration. It is not zero.
+
+**A caller who accepts no gap below `lg`** (a first-paint-HTML bot, a no-JS
+requirement) should use `smallScreen="off-canvas"`.

@@ -1,0 +1,16 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Tap target examples" />
+
+# Tap target examples
+
+```tsx
+// In flow: a 20x20 icon button, -4px resting margin.
+<button className="relative rounded-full p-1 [--tap-rest:-4px] [--tap-size:20px] tap-target">
+
+// Bordered: a 16px checkbox with a 1px border.
+<span className="relative size-4 border tap-target [--tap-size:16px] [--tap-border:1px]">
+
+// Anchored 8px from the right edge: clamped there, grows inward.
+<button className="absolute top-1/2 right-2 [--tap-room-right:8px] [--tap-size:14px] tap-target-anchored">
+```

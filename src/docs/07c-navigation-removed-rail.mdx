@@ -1,0 +1,21 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Navigation removed rail" />
+
+# Why the in-flow icon rail was removed
+
+There was a fourth band: an in-flow 64px icon rail at 1024 to 1279px. Removing
+it was the fix.
+
+**The bug:** at exactly 1024px the floating rail vanished and a full-height
+strip appeared *below* the page. `SideNav` stopped being `fixed` at `lg` and
+became an in-flow flex child, landing wherever it sat in the caller's DOM: in a
+layout built for a floating rail, "after everything".
+
+**The general point:** it was the only shape that needed a flex-row parent while
+its neighbours needed none. A caller had to build one layout for the floating
+rail and another for the icon rail and get the crossover exact. No single
+layout satisfied both.
+
+The band survives in `smallScreen="off-canvas"`, where every shape is in flow
+and there is no contradiction.

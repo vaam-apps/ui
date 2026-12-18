@@ -1,0 +1,19 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Instrument implementation notes" />
+
+# Two notes that look like bugs
+
+**The glow is stacked `box-shadow`s, not a blurred pseudo-element.** The
+pseudo-element needs `z-index: -1` to sit behind the card's opaque background,
+and a negative-z element paints in the *root* stacking context's negative
+layer, below in-flow block backgrounds. Any page whose `body` has a background
+(this Storybook, nearly every app) paints over it: correct computed styles, no
+glow on screen. `box-shadow` paints outside the border box in the element's own
+painting order, where no ancestor background gets in front.
+
+**Neither register uses `filter: blur()`.** The skeleton bans it on cost: a
+blurred layer is cheap once and ruinous across two hundred table cells, where
+each cell becomes its own composited layer. The glow is `box-shadow`, so it
+needs no filter, no extra layer and no stacking assumptions. The stylesheet
+declares no blur.

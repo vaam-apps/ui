@@ -1,0 +1,21 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Navigation portal and SSR" />
+
+# The portal, and what it costs
+
+Both rails render through `createPortal` to `document.body`.
+
+A `fixed` element's containing block is the viewport **only** while no ancestor
+establishes one, and `transform`, `filter`, `backdrop-filter`, `contain` and
+`will-change: transform` all do. This package's own `Drawer` does:
+`theme.css` sets `[data-vaul-drawer]{will-change:transform}` unconditionally.
+A consumer wrapping `SideNav` in a drawer would re-anchor the rail to the
+drawer's box.
+
+A portalled node resolves against the document root, which no caller ancestor
+can capture. `side-nav.portal.test.tsx` renders inside a
+`transform: translateZ(0)` wrapper and asserts both rails' `parentElement` is
+specifically `document.body`.
+
+Continued: [Navigation SSR cost](?path=/docs/docs-navigation-ssr-cost--docs).

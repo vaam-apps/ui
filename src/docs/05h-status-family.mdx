@@ -1,0 +1,11 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Status family" />
+
+# `family` is presentational, never authorisation
+
+Nothing renders `family`. It drives one predicate, `isTerminalStatus`: "should
+this row stop polling". Never use it, or anything in a `StatusMeta`, to decide
+whether an action is permitted. A UI that greys out "cancel" from its own
+`terminal` table is wrong the first time the machine changes. Propose the
+action; let the server refuse it.

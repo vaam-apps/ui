@@ -1,0 +1,29 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Releasing release-please" />
+
+# Releasing: version and changelog
+
+Version and changelog belong to [release-please](https://github.com/googleapis/release-please),
+as in every `vaam-apps` repository (`vaam-apps/.github`'s `docs/releasing.md` lists its silent failures).
+
+Input is a conventional-commit **PR title** (`feat: …`, `fix: …`).
+`.github/workflows/release-please.yml` reads each one merged to `main` and
+keeps a standing release PR; merging it bumps `package.json`, appends a
+generated `CHANGELOG.md` entry from commit subjects and creates the tag.
+
+`pr-title.yml` rejects a non-conventional title and also re-parses the *whole* squash message (title plus each commit subject and body)
+with release-please's strict parser. A title can be fine while a commit
+**body** breaks it: a line starting with a call-like token with nested
+parentheses (`A(B(c)) is a build failure`) reads as a malformed type-and-scope
+header, and release-please then drops the whole commit from the changelog and
+version, reporting success. `ci/commit-message-parse/parse.mjs` has the rule.
+
+## What changesets gave up
+
+The old changesets flow refused a release with an empty `## Unreleased`. The
+generator doesn't: release-please builds each line from `commit.bareMessage`
+with an empty body (checked in its source), so a body **never** reaches
+`CHANGELOG.md`. Long measured explanations belong in the PR description and
+commit body, not the changelog, and a bare `fix: …` ships as easily as a
+well-explained one. That is a considered tradeoff.

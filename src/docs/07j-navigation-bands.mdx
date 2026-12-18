@@ -1,0 +1,27 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Navigation bands" />
+
+# Only the sidebar takes space out of the page
+
+Every band except the widest **floats over** the content, so a caller builds one
+layout, not one per band.
+
+|Viewport|Shape|
+|---|---|
+|Below 640px|Horizontal M3 floating toolbar, bottom, 64px tall, 16px off the edge: four destinations plus a menu, or a sheet when there is an `accountSlot`|
+|640 to 1279px|Vertical floating toolbar: 64px wide, `fixed`, centred, 16px from the left. With `accountSlot` it ends in More, opening a navigation drawer|
+|1280px and up|256px labelled sidebar, in flow|
+|1280px up, `collapsed`|The vertical rail again|
+
+`collapsed` is a JS boolean, a *preference* the caller owns and persists. The
+sidebar ceases to exist and the rail takes over, which alone returns the width.
+
+The rest is plain CSS (`sm:` / `xl:`), no `useMediaQuery`: parallel trees, each
+visible in one band. `display: none` removes a tree from the accessibility
+tree, so a screen reader reaches each destination once.
+
+[**Story: Floating rail**](?path=/story/primitives-sidenav--floating-rail)
+(640 to 1279px, pinned at 900px).
+[**Full sidebar**](?path=/story/primitives-sidenav--full-sidebar) (1440px) and
+[**Collapsed on desktop**](?path=/story/primitives-sidenav--collapsed-on-desktop).

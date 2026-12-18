@@ -1,0 +1,22 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Choosing a register" />
+
+# Choosing
+
+Ask about the reader's motion across the box, not its importance.
+
+**Diagnostic** when the surface holds several comparable things: forty rows, a
+detail list, a payload inspector. A hairline is the cheapest boundary, and forty
+read as one grid, not forty objects.
+
+**Floating** only when the surface overlaps content it can't know. One
+exception: `SideNav`'s floating rail is M3's floating toolbar at elevation
+`Level0` and carries **no** shadow. A standard bar is `surface-2`, the fill of
+`Card` and `StatTile`, and over them loses its edge;
+`toolbarVariant="vibrant"` fixes that.
+
+**Instrument** for a single readable instrument: a row of metrics, a chart, a
+figure and its denominator. `StatTile`'s own doc named the gap: six shadowed
+boxes are noise, six outlined ones read as one panel. Repetition did the
+grouping until something else on the screen was also outlined.

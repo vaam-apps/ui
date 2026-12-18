@@ -1,0 +1,30 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Docs/Accessibility contrast gate" />
+
+# `src/lib/contrast.test.ts`: colour, against the stylesheet
+
+jsdom applies no CSS, so axe's `color-contrast` is inert there. It is disabled
+explicitly, and this file covers it: it parses `theme.css` and measures every
+foreground on every surface in every theme, including translucent state fills
+composited over the surface below.
+
+A token can be declared and illegible. `--subtle-foreground` was `#6b727d`:
+**4.06:1** on the page and **3.40:1** on a hovered row against 4.5:1, across 38
+usages at 11 to 12px, for months. The Storybook addon found it, flagging
+fourteen calendar weekday headers at once; no build check did.
+
+A light theme multiplied the risk: dark status foregrounds are 300-level tints
+at about 11:1 on near-black, and on white all eight measured **1.4:1 to 2.6:1**.
+So the gate was written *first* and the light values searched against it.
+
+Two assertions guard the gate itself, because it failed silently once:
+
+- **The theme roster, by name**, not a case count. Deleting the light theme left
+  it green: one theme still made 44 cases, over the old `> 20` floor.
+- **The three text tiers, by name.** The parser matches only `#rrggbb`; writing
+  a token as `rgb(91 99 113)` drops it from the cases with every other guard
+  green.
+
+The full contrast story is in
+[The contrast gate](?path=/docs/docs-the-contrast-gate--docs).
