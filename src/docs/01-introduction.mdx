@@ -1,6 +1,17 @@
 import { Meta } from "@storybook/addon-docs/blocks";
+import heroDark from "../../docs/brand/hero-dark.svg";
+import heroNarrowDark from "../../docs/brand/hero-narrow-dark.svg";
 
 <Meta title="Docs/Introduction" />
+
+<picture>
+  <source media="(max-width: 600px)" srcSet={heroNarrowDark} />
+  <img
+    src={heroDark}
+    alt="@vaam-apps/ui: a dark-first React component library for operator consoles, in Material 3 Expressive. Four component groups, eight status hues, two themes, MIT licence."
+    style={{ width: "100%", maxWidth: 980, display: "block", margin: "0 0 2rem" }}
+  />
+</picture>
 
 # @vaam-apps/ui
 
