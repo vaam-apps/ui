@@ -1,9 +1,8 @@
 # 1. Introduction and goals
 
 `@vaam-apps/ui` is a dark-first React component library for **operator
-consoles**. An operator console is where a person finds out why one record out
-of a hundred thousand went wrong. It is built on
-Material 3 Expressive, daisyUI and Headless UI, and published to npm.
+consoles**, where a person finds out why one record in a hundred thousand
+went wrong. Material 3 Expressive, daisyUI, Headless UI; published to npm.
 
 ## Quality goals
 
@@ -13,7 +12,7 @@ Material 3 Expressive, daisyUI and Headless UI, and published to npm.
 | Readable   | Text meets its contrast target on its ground, in both themes              | `src/lib/contrast.test.ts`, `e2e/contrast.spec.ts`            |
 | True skill | The agent skill names only real exports, and mentions every public export | `src/lib/skill.test.ts`                                       |
 | Rendered   | Layout, geometry and motion hold in a real browser                        | The Playwright specs in `e2e/`                                |
-| Short      | No Markdown page over 2,400 words; the agent guide within 400             | `scripts/check-page-length.mjs`, `scripts/context-budget.mjs` |
+| Short      | Pages aim for 400 tokens; CI caps 2,400 words                             | `scripts/check-page-length.mjs`, `scripts/context-budget.mjs` |
 
 ## Stakeholders
 
